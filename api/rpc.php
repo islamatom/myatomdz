@@ -55,6 +55,7 @@ switch ($fn) {
       'note' => cut($b['p_note'] ?? '', 300), 'items' => json_encode($lines, JSON_UNESCAPED_UNICODE), 'ship_type' => $st, 'ship_fee' => $fee,
       'device' => in_array($b['p_device'] ?? null, ['box', 'other'], true) ? $b['p_device'] : null, 'renew' => empty($b['p_renew']) ? 0 : 1,
       'total_da' => $sub + $fee, 'currency' => 'DA']);
+    mail_new_order($o, '🇩🇿 Nouvelle commande du site');
     out(['order_no' => $o['order_no'], 'total_da' => $o['total_da']]);
   }
 

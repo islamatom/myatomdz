@@ -128,3 +128,20 @@ function mail_paid(array $o): bool {
     . '<p style="color:#666;font-size:13px">ATOM · atomdz.com/eu</p></div></div>';
   return send_mail((string)$o['email'], (string)$o['name'], '✅ Commande ' . $o['order_no'] . ' confirmée — merci !', $html);
 }
+
+// alerte « nouvelle commande » pour Atom : sur l'adresse pro (info@…) ET sur son e-mail perso
+function alert_recipients(): array { return array_values(array_unique(array_filter([secret('smtp_user'), secret('notify_email')], fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL)))); }
+function mail_new_order(array $o, string $title): void {
+  $eu = is_eu($o); $cur = $eu ? ' €' : ' DA';
+  $items = implode('', array_map(fn($i) => '<li>' . (int)$i['qty'] . ' × ' . h($i['name']) . ' — ' . number_format((int)$i['price'], 0, ',', ' ') . $cur . '</li>', json_decode((string)$o['items'], true) ?: []));
+  $html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111;max-width:560px;margin:auto">'
+    . '<div style="background:' . ($eu ? '#2c4fbf' : '#0b8a5a') . ';color:#fff;padding:16px 20px;border-radius:14px 14px 0 0"><b style="font-size:19px">' . h($title) . '</b></div>'
+    . '<div style="border:1px solid #e5e7eb;border-top:0;padding:18px 20px;border-radius:0 0 14px 14px">'
+    . '<h2 style="margin:0 0 6px">' . h($o['order_no']) . ' · ' . number_format((int)$o['total_da'], 0, ',', ' ') . $cur . '</h2>'
+    . '<p style="margin:0 0 4px"><b>' . h($o['name']) . '</b> · <a href="tel:' . h($o['phone']) . '">' . h($o['phone']) . '</a></p>'
+    . '<p style="margin:0 0 4px">📍 ' . h(preg_replace('/^🇪🇺\s*/u', '', (string)$o['wilaya'])) . ($o['commune'] ? ' · ' . h($o['commune']) : '') . ($o['address'] ? ' · ' . h($o['address']) : '') . '</p>'
+    . (!empty($o['relay_txt']) ? '<p style="margin:0 0 4px">📦 Point Relais : ' . h($o['relay_txt']) . '</p>' : '')
+    . '<ul>' . $items . '</ul>' . ($o['note'] ? '<p style="color:#666">📝 ' . h($o['note']) . '</p>' : '')
+    . '<p><a href="https://atom-gestion.pages.dev" style="background:#111;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:bold">Ouvrir Atom Gestion</a></p></div></div>';
+  foreach (alert_recipients() as $to) send_mail($to, 'Atom', $title . ' — ' . $o['order_no'], $html);
+}
