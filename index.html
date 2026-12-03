@@ -986,7 +986,7 @@ html[data-theme="light"] .ce input,html[data-theme="light"] .ce textarea,html[da
     <a href="#abonnements" data-m><span>📡</span><b data-i18n="mn_plans"></b></a>
     <a href="#abonnements" data-m data-renew="promax_silver"><b data-i18n="tab_renew"></b></a>
     <button type="button" data-m data-rule="team"><span>👥</span><b data-i18n="mn_team"></b></button>
-    <button type="button" data-m data-rule="partner"><span>🤝</span><b data-i18n="at_pt"></b></button>
+    <a href="#partenaire" data-m data-pt="open" class="mn-pt"><span>🤝</span><b data-i18n="at_pt"></b><em>NEW</em></a>
     <a href="#magasins" data-m><span>📍</span><b data-i18n="nav_stores"></b></a>
     <a href="#faq" data-m><span>❓</span><b data-i18n="nav_faq"></b></a>
     <a href="#commande" class="btn btn-main mnav-cta" data-m data-i18n="pick_go"></a>
@@ -2605,7 +2605,7 @@ rxPaint();
 <script>/* ===== v9.53 : liens partagés (#partenaire, #telecommande…) ===== */
 addEventListener('load', () => setTimeout(() => {
   const h = location.hash.slice(1);
-  if (h === 'partenaire') { const R = RULES[lang].partner; openSheet(sheetHead(R[0]) + R[1]); }
+  if (h === 'partenaire') { /* v9.58 : ouvert par le module partenaire */ }
   else if (h === 'telecommande') { const c = document.querySelector('#products [data-add="remote"]'); const card = c && c.closest('.pcard'); if (card) scrollTo({ top: card.getBoundingClientRect().top + scrollY - 80 }); }
   else if (h) { const el = document.getElementById(h); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70 }); }
 }, 400));
@@ -2939,7 +2939,7 @@ html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,htm
     if (W && e.target.name === 'msg' && e.target.form && e.target.form.id === 'ptForm') { const n = e.target.value.trim().length, c = W.querySelector('#ptCnt'); c.textContent = `${n} / 80 — ${x().min}`; c.style.color = n >= 80 ? '#25d366' : ''; }
   });
   document.addEventListener('submit', e => { if (e.target.id === 'ptForm') { e.preventDefault(); submit(e.target); } });
-  if (location.hash === '#partenaire-form') setTimeout(intro, 400);
+  if (location.hash === '#partenaire-form' || location.hash === '#partenaire') setTimeout(intro, 400);
   // badge rouge sur 🤝 quand le panel s'ouvre
   const pn = document.getElementById('pn');
   if (pn) new MutationObserver(() => { if (!pn.hidden) refreshBadge(); }).observe(pn, { attributes: true, attributeFilter: ['hidden'] });
