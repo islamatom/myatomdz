@@ -2779,8 +2779,8 @@ document.addEventListener('change', e => { if (e.target.id === 'wilaya' && e.tar
 .pt-w.no{border-color:#ff5d5d44;background:#ff5d5d10;opacity:.6;cursor:not-allowed}.pt-w.no small{color:#ff7b7b}
 .pt-chosen{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#25d36618;border:1px solid #25d36666;margin-bottom:14px}.pt-chosen b{flex:1}.pt-chosen button{border:0;background:none;color:#7aa2ff;font:inherit;cursor:pointer;text-decoration:underline}
 .pt-f{display:block;margin-bottom:12px}.pt-f span{display:block;font-size:13px;font-weight:700;margin-bottom:5px;opacity:.9}
-.pt-f input,.pt-f textarea{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid #ffffff26;background:#ffffff0d;color:inherit;font:inherit;font-size:16px}
-.pt-f textarea{min-height:140px;resize:vertical}.pt-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt-f input,.pt-f textarea,.pt-f select{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid #ffffff26;background:#ffffff0d;color:inherit;font:inherit;font-size:16px}
+.pt-f select{appearance:auto}.pt-f select option{color:#000}.pt-f textarea{min-height:140px;resize:vertical}.pt-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pt-cnt{display:block;text-align:end;font-size:12px;opacity:.7;margin-top:4px}
 .pt-err{padding:11px 14px;border-radius:12px;background:#ff5d5d1f;border:1px solid #ff5d5d66;margin:0 0 12px}
 .pt-send{width:100%;padding:16px;border:0;border-radius:16px;background:#3d63d8;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.pt-send:disabled{opacity:.6}
@@ -2802,7 +2802,7 @@ html[data-theme="light"] .pt-box{background:#fff;border-color:#dfe5f2}
 .pt-acts .ok{background:#25d36626;border-color:#25d36666}.pt-acts .wa{background:#25d366;color:#04210f;border-color:#25d366}
 html[data-theme="light"] .pt,html[data-theme="light"] .pt-top{background:#f4f6fb;color:#0b1430}
 html[data-theme="light"] .pt-card{background:#fff;border-color:#dfe5f2}
-html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,html[data-theme="light"] .pt-q{background:#fff;border-color:#cfd7ea}
+html[data-theme="light"] .pt-f select,html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,html[data-theme="light"] .pt-q{background:#fff;border-color:#cfd7ea}
 @media(max-width:420px){.pt-2{grid-template-columns:1fr}.pt-grid{grid-template-columns:1fr 1fr}}
 </style>
 <script>/* ===== v9.58 : Devenir partenaire ATOM — 69 wilayas, une wilaya = un partenaire ===== */
@@ -2818,14 +2818,14 @@ html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,htm
   const T = {
     fr:{ i0:'Étape 1 — Les conditions', ip:'Devenir partenaire officiel ATOM, c’est représenter la marque dans votre wilaya. Pour garantir la qualité de service à nos clients, <b>nous sélectionnons nos partenaires avec soin</b> : toutes les candidatures ne sont pas retenues.', ih:'Profil recherché', il:['Un <b>registre de commerce actif</b> (obligatoire)','Un <b>local commercial</b> ouvert au public','Une expérience dans la vente (électronique, téléphonie, informatique, TV…)','Le sens du service client et du sérieux','Être disponible pour l’installation et le suivi des clients de votre wilaya'], gh:'Ce qu’ATOM vous apporte', gl:['Exclusivité : <b>un seul partenaire par wilaya</b>','Prix partenaires sur les boîtiers et les abonnements','Accompagnement pour l’activation et support direct de l’équipe','Votre magasin affiché dans les points de vente du site'], ih2:'Comment ça se passe', il2:['Vous choisissez votre wilaya et vous déposez votre dossier','Notre équipe étudie votre candidature et vérifie votre registre de commerce','Si votre profil est retenu, nous vous contactons pour un entretien'], go:'Je remplis les conditions — commencer',
          t:'🤝 Candidature partenaire ATOM', s1:'Étape 2 — Votre wilaya', s1p:'ATOM ne retient qu’un seul partenaire officiel par wilaya. Choisissez la vôtre parmi les wilayas encore disponibles.', q:'🔎 Chercher une wilaya…', yes:'Disponible', no:'Déjà pris', leg1:'Disponible', leg2:'Déjà un partenaire',
-         s2:'Étape 3 — Votre dossier', ch:'Changer', cf:'Je confirme que les informations sont exactes, que je dispose d’un registre de commerce actif et d’un local commercial. Je comprends que ma candidature sera étudiée et qu’elle peut être refusée.', fn:'Prénom', ln:'Nom', em:'Adresse e-mail', ph:'Numéro de téléphone', rc:'Numéro du registre de commerce', msg:'Lettre de présentation', msgp:'Présentez votre activité de façon professionnelle : nom et adresse de votre magasin, depuis combien de temps vous êtes en activité, votre expérience dans la vente d’appareils / d’abonnements, votre clientèle, et pourquoi ATOM devrait vous choisir.', min:'minimum 80 caractères',
+         s2:'Étape 3 — Votre dossier', ch:'Changer', wl:'Votre wilaya', wc:'— Choisir la wilaya —', cf:'Je confirme que les informations sont exactes, que je dispose d’un registre de commerce actif et d’un local commercial. Je comprends que ma candidature sera étudiée et qu’elle peut être refusée.', fn:'Prénom', ln:'Nom', em:'Adresse e-mail', ph:'Numéro de téléphone', rc:'Numéro du registre de commerce', msg:'Lettre de présentation', msgp:'Présentez votre activité de façon professionnelle : nom et adresse de votre magasin, depuis combien de temps vous êtes en activité, votre expérience dans la vente d’appareils / d’abonnements, votre clientèle, et pourquoi ATOM devrait vous choisir.', min:'minimum 80 caractères',
          send:'📨 Soumettre ma candidature', sending:'Envoi…', okT:'Candidature reçue', okP:'Merci {n}. Votre dossier va être étudié par notre équipe. Toutes les candidatures sont examinées avec attention : si votre profil est retenu, nous vous contacterons par téléphone ou par e-mail.', back:'Retour au site',
-         e:{ name:'Écrivez votre prénom et votre nom.', email:'Adresse e-mail pas valide.', phone:'Numéro pas valide (ex : 0550 12 34 56).', rc:'Écrivez votre numéro du registre de commerce.', msg:'Votre lettre de présentation est trop courte (80 caractères minimum).', ok:'Cochez les conditions pour continuer.', taken:'Désolé, cette wilaya vient d’être prise. Choisissez-en une autre.', 'too many':'Vous avez déjà envoyé plusieurs demandes aujourd’hui.', net:'Pas envoyé. Vérifiez internet et réessayez.' } },
+         e:{ wil:'Choisissez votre wilaya.', name:'Écrivez votre prénom et votre nom.', email:'Adresse e-mail pas valide.', phone:'Numéro pas valide (ex : 0550 12 34 56).', rc:'Écrivez votre numéro du registre de commerce.', msg:'Votre lettre de présentation est trop courte (80 caractères minimum).', ok:'Cochez les conditions pour continuer.', taken:'Désolé, cette wilaya vient d’être prise. Choisissez-en une autre.', 'too many':'Vous avez déjà envoyé plusieurs demandes aujourd’hui.', net:'Pas envoyé. Vérifiez internet et réessayez.' } },
     ar:{ i0:'المرحلة 1 — الشروط', ip:'تولّي شريك رسمي لـ ATOM معناها تمثّل العلامة في ولايتك. باش نضمنو خدمة مليحة لزبائننا، <b>نختارو شركائنا بعناية</b>: ماشي كل الطلبات تتقبل.', ih:'الملف المطلوب', il:['<b>سجل تجاري ساري</b> (إجباري)','<b>محل تجاري</b> مفتوح للناس','خبرة في البيع (إلكترونيك، هواتف، إعلام آلي، تلفزيون…)','الجدية وحسن التعامل مع الزبائن','تكون متوفر للتركيب ومتابعة زبائن ولايتك'], gh:'واش تقدملك ATOM', gl:['حصرية: <b>شريك واحد برك في كل ولاية</b>','أسعار الشركاء على الأجهزة والاشتراكات','مرافقة في التفعيل ودعم مباشر من الفريق','محلك يبان في نقاط البيع على الموقع'], ih2:'كيفاش تمشي', il2:['تختار ولايتك وتبعث ملفك','الفريق يدرس طلبك ويتأكد من السجل التجاري','إذا تقبّل ملفك، نتصلو بيك لمقابلة'], go:'عندي الشروط — نبدا',
          t:'🤝 طلب شراكة ATOM', s1:'المرحلة 2 — ولايتك', s1p:'ATOM تختار شريك رسمي واحد برك في كل ولاية. اختار ولايتك من الولايات اللي مازالت متوفرة.', q:'🔎 ابحث على ولاية…', yes:'متوفرة', no:'محجوزة', leg1:'متوفرة', leg2:'عندها شريك',
-         s2:'المرحلة 3 — ملفك', ch:'بدّل', cf:'نأكد بلي المعلومات صحيحة، وعندي سجل تجاري ساري ومحل تجاري. ونفهم بلي طلبي راح يتدرس ويمكن يتقبل ولا يترفض.', fn:'الاسم', ln:'اللقب', em:'البريد الإلكتروني', ph:'رقم الهاتف', rc:'رقم السجل التجاري', msg:'رسالة التعريف', msgp:'عرّف بنشاطك بطريقة احترافية: اسم وعنوان محلك، من وقتاش راك تخدم، خبرتك في بيع الأجهزة والاشتراكات، زبائنك، وعلاش ATOM لازم تختارك.', min:'على الأقل 80 حرف',
+         s2:'المرحلة 3 — ملفك', ch:'بدّل', wl:'ولايتك', wc:'— اختار الولاية —', cf:'نأكد بلي المعلومات صحيحة، وعندي سجل تجاري ساري ومحل تجاري. ونفهم بلي طلبي راح يتدرس ويمكن يتقبل ولا يترفض.', fn:'الاسم', ln:'اللقب', em:'البريد الإلكتروني', ph:'رقم الهاتف', rc:'رقم السجل التجاري', msg:'رسالة التعريف', msgp:'عرّف بنشاطك بطريقة احترافية: اسم وعنوان محلك، من وقتاش راك تخدم، خبرتك في بيع الأجهزة والاشتراكات، زبائنك، وعلاش ATOM لازم تختارك.', min:'على الأقل 80 حرف',
          send:'📨 ابعث الطلب', sending:'جاري الإرسال…', okT:'وصلنا طلبك', okP:'شكراً {n}. فريقنا راح يدرس ملفك بعناية. إذا تقبّل ملفك، نتصلو بيك بالهاتف ولا بالإيميل.', back:'رجوع للموقع',
-         e:{ name:'اكتب الاسم واللقب.', email:'البريد الإلكتروني ماشي صحيح.', phone:'الرقم ماشي صحيح (مثال: 0550 12 34 56).', rc:'اكتب رقم السجل التجاري.', msg:'رسالة التعريف قصيرة بزاف (80 حرف على الأقل).', ok:'أكّد الشروط باش تكمل.', taken:'سمحلنا، هاد الولاية تحجزت. اختار ولاية أخرى.', 'too many':'بعثت بزاف الطلبات اليوم.', net:'ما تبعثش. شوف الأنترنت وعاود.' } } };
+         e:{ wil:'اختار ولايتك.', name:'اكتب الاسم واللقب.', email:'البريد الإلكتروني ماشي صحيح.', phone:'الرقم ماشي صحيح (مثال: 0550 12 34 56).', rc:'اكتب رقم السجل التجاري.', msg:'رسالة التعريف قصيرة بزاف (80 حرف على الأقل).', ok:'أكّد الشروط باش تكمل.', taken:'سمحلنا، هاد الولاية تحجزت. اختار ولاية أخرى.', 'too many':'بعثت بزاف الطلبات اليوم.', net:'ما تبعثش. شوف الأنترنت وعاود.' } } };
   let W = null, TAKEN = ['31','48'], PICK = null;
   const x = () => T[lang === 'ar' ? 'ar' : 'fr'];
   const wName = w => lang === 'ar' ? w[2] : w[1];
@@ -2846,12 +2846,26 @@ html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,htm
     shell(L.t, `<div class="pt-steps"><i class="on"></i><i class="on"></i><i></i></div><h3 style="margin:0 0 6px">${L.s1}</h3><p>${L.s1p}</p>
       <input class="pt-q" id="ptQ" type="search" placeholder="${L.q}" autocomplete="off"><div class="pt-grid" id="ptGrid">${grid}</div>`);
   }
-  function intro(){
+  async function intro(){
     if (typeof closeSheet === 'function') closeSheet();
-    const L = x(), li = a => '<ul class="pt-ul">' + a.map(t => `<li>${t}</li>`).join('') + '</ul>';
-    shell(L.t, `<div class="pt-steps"><i class="on"></i><i></i><i></i></div><div class="pt-hero"><div>🤝</div><h3>${L.i0}</h3><p>${L.ip}</p></div>
-      <div class="pt-box"><h4>📋 ${L.ih}</h4>${li(L.il)}</div>
-      <button type="button" class="pt-send" data-ptx="go">${L.go}</button>`);
+    const L = x();
+    shell(L.t, '<p>…</p>');
+    if (DEMO) TAKEN = [...new Set(['31','48', ...demoList().filter(r => r.status === 'accepted').map(r => r.code)])];
+    else { try { TAKEN = await call('partner_taken'); } catch (e) {} }
+    const opts = W69().filter(w => !TAKEN.includes(w[0])).map(w => `<option value="${w[0]}">${w[0]} - ${esc(wName(w))}</option>`).join('');
+    shell(L.t, `<div class="pt-hero"><div>🤝</div><p>${L.ip}</p></div>
+      <div class="pt-box"><h4>📋 ${L.ih}</h4><ul class="pt-ul">${L.il.slice(0, 3).map(t => `<li>${t}</li>`).join('')}</ul></div>
+      <form id="ptForm" novalidate>
+        <label class="pt-f"><span>📍 ${L.wl}</span><select name="wil" required><option value="">${L.wc}</option>${opts}</select></label>
+        <div class="pt-2"><label class="pt-f"><span>${L.ln}</span><input name="last" required maxlength="60" autocomplete="family-name"></label><label class="pt-f"><span>${L.fn}</span><input name="first" required maxlength="60" autocomplete="given-name"></label></div>
+        <label class="pt-f"><span>${L.ph}</span><input name="phone" type="tel" inputmode="tel" required maxlength="14" placeholder="0550 12 34 56" autocomplete="tel" dir="ltr"></label>
+        <label class="pt-f"><span>${L.em}</span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
+        <label class="pt-f"><span>${L.rc}</span><input name="rc" required maxlength="40" dir="ltr" placeholder="ex : 31/00-1234567 B 21"></label>
+        <label class="pt-f"><span>${L.msg}</span><textarea name="msg" required maxlength="1500" placeholder="${esc(L.msgp)}"></textarea><small class="pt-cnt" id="ptCnt">0 / 80 — ${L.min}</small></label>
+        <label class="pt-chk"><input type="checkbox" name="ok"><span>${L.cf}</span></label>
+        <p class="pt-err" id="ptErr" hidden></p>
+        <button class="pt-send" type="submit">${L.send}</button>
+      </form>`);
   }
   function step2(code){
     const L = x(), w = W69().find(v => v[0] === code); if (!w) return; PICK = w;
@@ -2871,7 +2885,9 @@ html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,htm
   async function submit(f){
     const L = x(), err = W.querySelector('#ptErr'), b = f.querySelector('.pt-send');
     const v = k => f.elements[k].value.trim(), phone = v('phone').replace(/\D/g, '');
+    PICK = W69().find(w => w[0] === f.elements.wil.value) || null;
     const show = k => { err.textContent = L.e[k] || L.e.net; err.hidden = false; err.scrollIntoView({ behavior:'smooth', block:'center' }); };
+    if (!PICK) return show('wil');
     if (v('first').length < 2 || v('last').length < 2) return show('name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return show('email');
     if (!/^0[2-7]\d{8}$/.test(phone)) return show('phone');
@@ -2884,7 +2900,7 @@ html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,htm
       if (DEMO) { await new Promise(r => setTimeout(r, 700)); const l = demoList(); l.unshift({ id: 'p' + Date.now(), date: new Date().toISOString(), code: PICK[0], wilaya: body.p_wilaya, first: body.p_first, last: body.p_last, email: body.p_email, phone, rc: body.p_rc, msg: body.p_msg, status: 'new' }); demoSave(l); }
       else await call('submit_partner', body);
       shell(L.t, `<div class="pt-ok"><div>🤝</div><h3>${L.okT}</h3><p>${esc(L.okP.replace('{n}', v('first')))}</p><p style="margin-top:22px"><button type="button" class="pt-send" data-ptx="close">${L.back}</button></p>${DEMO ? '<p style="margin-top:14px"><button type="button" class="pt-send" style="background:#25d366;color:#04210f" data-ptx="panel">👀 Aperçu : voir la demande dans le panel</button></p>' : ''}</div>`);
-    } catch (e) { b.disabled = false; b.textContent = L.send; show(String(e.message || '')); if (String(e.message) === 'taken') setTimeout(step1, 1500); }
+    } catch (e) { b.disabled = false; b.textContent = L.send; show(String(e.message || '')); if (String(e.message) === 'taken') setTimeout(intro, 1500); }
   }
 
   /* ---------- panel : les demandes reçues ---------- */
