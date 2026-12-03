@@ -2842,9 +2842,9 @@ html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,htm
     shell(L.t, '<p>…</p>');
     if (DEMO) TAKEN = [...new Set(['31','48', ...demoList().filter(r => r.status === 'accepted').map(r => r.code)])];
     else { try { TAKEN = await call('partner_taken'); } catch (e) {} }
-    const grid = W69().map(w => { const no = TAKEN.includes(w[0]); return `<button type="button" class="pt-w${no ? ' no' : ''}" data-ptw="${w[0]}" data-q="${esc((w[0] + ' ' + w[1] + ' ' + w[2]).toLowerCase())}"${no ? ' aria-disabled="true"' : ''}><b>${w[0]} · ${esc(wName(w))}</b><small>${no ? '🔒 ' + L.no : '✓ ' + L.yes}</small></button>`; }).join('');
+    const grid = W69().filter(w => !TAKEN.includes(w[0])).map(w => { const no = false; return `<button type="button" class="pt-w${no ? ' no' : ''}" data-ptw="${w[0]}" data-q="${esc((w[0] + ' ' + w[1] + ' ' + w[2]).toLowerCase())}"${no ? ' aria-disabled="true"' : ''}><b>${w[0]} · ${esc(wName(w))}</b><small>${no ? '🔒 ' + L.no : '✓ ' + L.yes}</small></button>`; }).join('');
     shell(L.t, `<div class="pt-steps"><i class="on"></i><i class="on"></i><i></i></div><h3 style="margin:0 0 6px">${L.s1}</h3><p>${L.s1p}</p>
-      <input class="pt-q" id="ptQ" type="search" placeholder="${L.q}" autocomplete="off"><div class="pt-leg"><span>${L.leg1}</span><span class="no">${L.leg2}</span></div><div class="pt-grid" id="ptGrid">${grid}</div>`);
+      <input class="pt-q" id="ptQ" type="search" placeholder="${L.q}" autocomplete="off"><div class="pt-grid" id="ptGrid">${grid}</div>`);
   }
   function intro(){
     if (typeof closeSheet === 'function') closeSheet();
@@ -2905,7 +2905,7 @@ html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,htm
   function render(){
     const n = s => LIST.filter(r => r.status === s).length;
     const rows = LIST.filter(r => FILTER === 'all' || r.status === FILTER);
-    const inner = `<p>Les demandes envoyées depuis « Devenir partenaire » sur le site. Quand vous <b>acceptez</b> une demande, sa wilaya passe en « Déjà pris » sur le site.</p>
+    const inner = `<p>Les demandes envoyées depuis « Devenir partenaire » sur le site. Quand vous <b>acceptez</b> une demande, sa wilaya disparaît de la liste sur le site.</p>
       <div class="pt-seg">${[['new', '🆕 Nouvelles (' + n('new') + ')'], ['accepted', '✅ Acceptées (' + n('accepted') + ')'], ['refused', '❌ Refusées (' + n('refused') + ')'], ['all', 'Toutes (' + LIST.length + ')']].map(([k, l]) => `<button type="button" class="${k === FILTER ? 'on' : ''}" data-ptf="${k}">${l}</button>`).join('')}</div>
       ${rows.length ? rows.map(card).join('') : '<p style="opacity:.7;text-align:center;padding:30px 0">Aucune demande ici pour le moment.</p>'}`;
     const keep = lang; lang = 'fr'; shell('🤝 Demandes de partenaires', inner); lang = keep; W.dir = 'ltr';
