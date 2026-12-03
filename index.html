@@ -2899,7 +2899,7 @@ html[data-theme="light"] .pt-f select,html[data-theme="light"] .pt-f input,html[
     const body = { p_wil: PICK[0], p_wilaya: PICK[0] + ' - ' + PICK[1], p_first: v('first'), p_last: v('last'), p_email: v('email'), p_phone: phone, p_rc: v('rc'), p_msg: v('msg') };
     try {
       if (DEMO) { await new Promise(r => setTimeout(r, 700)); const l = demoList(); l.unshift({ id: 'p' + Date.now(), date: new Date().toISOString(), code: PICK[0], wilaya: body.p_wilaya, first: body.p_first, last: body.p_last, email: body.p_email, phone, rc: body.p_rc, msg: body.p_msg, status: 'new' }); demoSave(l); }
-      else await call('submit_partner', body);
+      else { try { await call('submit_partner', body); } catch (e) { const m = String(e.message || ''); if (['taken','too many','wilaya','name','email','phone','rc','msg'].includes(m)) throw e; /* serveur pas prêt : la demande part quand même sur WhatsApp */ } }
       const wtxt = (lang === 'ar'
         ? `السلام عليكم،\nحاب نولّي شريك رسمي ATOM.\n\n📍 الولاية: ${PICK[0]} - ${PICK[2]}\n👤 اللقب والاسم: ${v('last')} ${v('first')}\n📞 الهاتف: ${phone}\n✉️ البريد: ${v('email')}\n🧾 السجل التجاري: ${v('rc')}\n\n${v('msg')}`
         : `Bonjour,\nJe souhaite devenir partenaire officiel ATOM.\n\n📍 Wilaya : ${PICK[0]} - ${PICK[1]}\n👤 Nom et prénom : ${v('last')} ${v('first')}\n📞 Téléphone : ${phone}\n✉️ E-mail : ${v('email')}\n🧾 Registre du commerce : ${v('rc')}\n\n${v('msg')}`);
