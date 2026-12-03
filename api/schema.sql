@@ -35,3 +35,11 @@ CREATE TABLE IF NOT EXISTS site_img (id CHAR(36) PRIMARY KEY, data MEDIUMTEXT NO
 -- clés privées (SumUp, Brevo, DHD) : jamais lisibles par le site
 CREATE TABLE IF NOT EXISTS site_secrets (k VARCHAR(40) PRIMARY KEY, val VARCHAR(600) NOT NULL) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS counters (name VARCHAR(30) PRIMARY KEY, val BIGINT NOT NULL) ENGINE=InnoDB;
+
+-- v9.58 : demandes « Devenir partenaire ATOM »
+CREATE TABLE IF NOT EXISTS partner_requests (
+  id CHAR(36) PRIMARY KEY, created_at DATETIME NOT NULL, wil_code CHAR(2) NOT NULL, wilaya VARCHAR(60) NOT NULL,
+  first_name VARCHAR(60) NOT NULL, last_name VARCHAR(60) NOT NULL, email VARCHAR(120) NOT NULL, phone VARCHAR(20) NOT NULL,
+  rc VARCHAR(40) NOT NULL, message VARCHAR(1500) NOT NULL, status VARCHAR(12) NOT NULL DEFAULT 'new',
+  KEY k_created (created_at), KEY k_phone (phone, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

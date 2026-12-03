@@ -36,6 +36,12 @@ function lines_from(array $items, string $table, string $priceCol): array {
   if (!$lines) fail('empty');
   return [$lines, $sub];
 }
+// wilayas déjà prises : Oran (31), Relizane (48) + chaque partenaire accepté
+function partner_taken(): array {
+  $t = ['31', '48'];
+  try { foreach (q("SELECT DISTINCT wil_code FROM partner_requests WHERE status = 'accepted'")->fetchAll() as $r) $t[] = $r['wil_code']; } catch (Throwable $e) {}
+  return array_values(array_unique($t));
+}
 function admin($code): void { if (panel_role($code) !== 'admin') out(false); }
 
 switch ($fn) {
@@ -187,6 +193,50 @@ switch ($fn) {
   case 'panel_secrets_status': {   // dit seulement quelles clés sont remplies, jamais leur valeur
     admin($b['p_code'] ?? '');
     out(array_column(q("SELECT k FROM site_secrets")->fetchAll(), 'k'));
+  }
+  // ---------- v9.58 : « Devenir partenaire ATOM » (une wilaya = un partenaire) ----------
+  case 'partner_taken': out(partner_taken());
+
+  case 'submit_partner': {
+    $code = sprintf('%02d', (int)($b['p_wil'] ?? 0));
+    $first = cut($b['p_first'] ?? '', 60); $last = cut($b['p_last'] ?? '', 60);
+    $email = cut($b['p_email'] ?? '', 120); $phone = preg_replace('/\D/', '', (string)($b['p_phone'] ?? ''));
+    $rc = cut($b['p_rc'] ?? '', 40); $msg = cut($b['p_msg'] ?? '', 1500);
+    if ((int)$code < 1 || (int)$code > 69) fail('wilaya');
+    if (in_array($code, partner_taken(), true)) fail('taken');
+    if (mb_strlen($first) < 2 || mb_strlen($last) < 2) fail('name');
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email');
+    if (!preg_match('/^0[2-7][0-9]{8}$/', $phone)) fail('phone');
+    if (mb_strlen($rc) < 5) fail('rc');
+    if (mb_strlen($msg) < 80) fail('msg');
+    if ((int)one("SELECT COUNT(*) c FROM partner_requests WHERE phone = ? AND created_at > (UTC_TIMESTAMP() - INTERVAL 1 DAY)", [$phone])['c'] >= 3) fail('too many');
+    $r = ['id' => uuid(), 'created_at' => now(), 'wil_code' => $code, 'wilaya' => cut($b['p_wilaya'] ?? $code, 60), 'first_name' => $first, 'last_name' => $last,
+          'email' => $email, 'phone' => $phone, 'rc' => $rc, 'message' => $msg, 'status' => 'new'];
+    q('INSERT INTO partner_requests (`' . implode('`,`', array_keys($r)) . '`) VALUES (' . implode(',', array_fill(0, count($r), '?')) . ')', array_values($r));
+    $html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111"><h2 style="margin:0 0 8px">🤝 Nouvelle demande de partenaire</h2>'
+      . '<p style="font-size:18px"><b>📍 ' . h($r['wilaya']) . '</b></p>'
+      . '<p><b>' . h($first . ' ' . $last) . '</b><br>📞 ' . h($phone) . '<br>✉️ ' . h($email) . '<br>🧾 Registre du commerce : ' . h($rc) . '</p>'
+      . '<p style="padding:12px;border-left:4px solid #3d63d8;background:#f3f6ff;white-space:pre-wrap">' . h($msg) . '</p>'
+      . '<p><a href="https://atomdz.com">Ouvrir le panel</a> · <a href="https://wa.me/213' . substr($phone, 1) . '">Répondre sur WhatsApp</a></p></div>';
+    foreach (alert_recipients() as $to) send_mail($to, 'Atom', '🤝 Partenaire ' . $r['wilaya'] . ' — ' . $first . ' ' . $last, $html);
+    send_mail($email, $first . ' ' . $last, 'ATOM — demande de partenariat reçue',
+      '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111"><h2 style="margin:0 0 8px">Merci ' . h($first) . ' 🤝</h2>'
+      . '<p>Nous avons bien reçu votre demande pour devenir <b>partenaire ATOM</b> dans la wilaya <b>' . h($r['wilaya']) . '</b>.</p>'
+      . '<p>Notre équipe vérifie votre dossier et vous répond très vite par téléphone ou par e-mail.</p><p>— L\'équipe ATOM · <a href="https://atomdz.com">atomdz.com</a></p></div>');
+    out(['ok' => true]);
+  }
+  case 'panel_partners': {
+    admin($b['p_code'] ?? '');
+    $rows = q("SELECT * FROM partner_requests WHERE status <> 'deleted' ORDER BY created_at DESC LIMIT 500")->fetchAll();
+    out(array_map(fn($r) => ['id' => $r['id'], 'date' => iso($r['created_at']), 'code' => $r['wil_code'], 'wilaya' => $r['wilaya'], 'first' => $r['first_name'], 'last' => $r['last_name'],
+      'email' => $r['email'], 'phone' => $r['phone'], 'rc' => $r['rc'], 'msg' => $r['message'], 'status' => $r['status']], $rows));
+  }
+  case 'panel_partner_set': {
+    admin($b['p_code'] ?? '');
+    $st = (string)($b['p_status'] ?? '');
+    if (!in_array($st, ['new', 'accepted', 'refused', 'deleted'], true)) fail('status');
+    q("UPDATE partner_requests SET status = ? WHERE id = ?", [$st, (string)($b['p_id'] ?? '')]);
+    out(true);
   }
 }
 fail('unknown function', 404);

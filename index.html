@@ -1175,6 +1175,7 @@ html[data-theme="light"] .ce input,html[data-theme="light"] .ce textarea,html[da
       <div class="stores">
         <div class="store"><div class="pin">📍</div><div><span class="open" data-i18n="m_open"></span><h4 data-i18n="m2"></h4><p data-i18n="m2s"></p><div class="acts"><a href="tel:0540290775" class="num">📞 0540 29 07 75</a><a class="wa" href="https://wa.me/213540290775" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
       </div>
+      <button type="button" class="pt-cta" data-pt="open"><span>🤝</span><span><b data-i18n="pt_cta"></b><small data-i18n="pt_cta_s"></small></span><em>›</em></button>
     </div>
   </section>
 
@@ -1254,7 +1255,7 @@ html[data-theme="light"] .ce input,html[data-theme="light"] .ce textarea,html[da
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iOCIgeTE9IjYiIHgyPSI1NyIgeTI9IjU5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIzM2Q2OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMWQzNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im9yYml0IiB4MT0iMTMiIHkxPSIxMyIgeDI9IjUyIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNzVlMmI2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2JhMGZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTkiIGZpbGw9InVybCgjYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjIyIiByeT0iOS41IiBzdHJva2U9InVybCgjb3JiaXQpIiBzdHJva2Utd2lkdGg9IjMuMiIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgMzIgMzIpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiIHRyYW5zZm9ybT0icm90YXRlKDEyMCAzMiAzMikiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI1MSIgY3k9IjIxIiByPSIzLjQiIGZpbGw9IiNmZmJiNjgiLz4KPC9zdmc+Cg==" alt="" style="width:30px;height:30px"><div>ATOM</div></a>
     <span class="num">📱 0697 60 58 94 · 0699 08 08 07</span>
     <a class="dev-sign" href="https://instagram.com/islem_atom" target="_blank" rel="noopener">Développé par <b>Islamatom</b> · 📸 @islem_atom</a>
-    <span>© 2026 ATOM <span class="v-tag">v9.57</span></span>
+    <span>© 2026 ATOM <span class="v-tag">v9.58</span></span>
     <nav class="foot-links" id="footLinks"></nav>
   </div>
 </footer>
@@ -1265,6 +1266,7 @@ html[data-theme="light"] .ce input,html[data-theme="light"] .ce textarea,html[da
     <button type="button" class="pn-ib" id="pnTheme" aria-label="Mode jour / nuit">☀️</button>
     <button type="button" class="pn-ib pn-lang" id="pnLang">FR</button>
     <button type="button" class="pn-ib" id="pnCat" aria-label="Produits Europe">🛒</button>
+    <button type="button" class="pn-ib" id="pnPt" aria-label="Demandes de partenaires">🤝<i class="pt-badge" id="pnPtN" hidden></i></button>
     <button type="button" class="pn-ib" id="pnKey" aria-label="Changer le code">🔑</button>
     <button type="button" class="pn-ib" id="pnExit" aria-label="Quitter">✕</button>
   </div>
@@ -1352,7 +1354,7 @@ const T = {
     st1:'وصّل الجهاز', st1s:'بمنفذ HDMI في تلفازك', st2:'اتصل بالإنترنت', st2s:'عبر Wi-Fi 6 لسرعة استثنائية', st3:'استمتع', st3s:'المحتوى 4K على الفور',
     sp_rom:'مساحة التخزين', sp_ram:'الذاكرة', sp_note:'',
     m_kicker:'نقاط البيع', m_title:'أين تجد ATOM قريبًا منك', m_open:'متوفر الآن',
-    m2:'وهران — Oran', m2s:'المسؤولة: سليمة', m_map:'🗺️ الخريطة', relizane:'غليزان',
+    m2:'وهران — Oran', m2s:'المسؤولة: سليمة', m_map:'🗺️ الخريطة', relizane:'غليزان', pt_cta:'كن شريك ATOM', pt_cta_s:'شريك رسمي واحد في كل ولاية — الطلب بالملف',
     r_kicker:'آراء العملاء', r_title:'ماذا يقول عملاؤنا', r_count:'+500 عميل راضٍ',
     o_kicker:'سجّل طلبك', o_title:'اطلب في دقيقة', o_sub:'نتصل بك لتأكيد الطلب، ثم نوصله إلى باب منزلك.',
     o_cart:'🛒 سلتك', o_total:'المجموع', o_empty:'السلة فارغة — اختر منتجًا أو باقة.',
@@ -1426,7 +1428,7 @@ const T = {
     st1:'Branchez', st1s:'Sur le port HDMI de votre télé', st2:'Connectez', st2s:'Au Wi-Fi 6, ultra rapide', st3:'Profitez', st3s:'Du contenu 4K tout de suite',
     sp_rom:'Stockage', sp_ram:'Mémoire', sp_note:'',
     m_kicker:'Points de vente', m_title:'Trouvez ATOM près de chez vous', m_open:'Disponible',
-    m2:'Oran — وهران', m2s:'Responsable : Salima', m_map:'🗺️ Itinéraire', relizane:'Relizane',
+    m2:'Oran — وهران', m2s:'Responsable : Salima', m_map:'🗺️ Itinéraire', relizane:'Relizane', pt_cta:'Devenir partenaire ATOM', pt_cta_s:'Un seul partenaire officiel par wilaya — candidature sur dossier',
     r_kicker:'Avis clients', r_title:'Ce que disent nos clients', r_count:'+500 clients satisfaits',
     o_kicker:'Votre commande', o_title:'Commandez en une minute', o_sub:'On vous appelle pour confirmer, puis on livre jusqu’à votre porte.',
     o_cart:'🛒 Votre panier', o_total:'Total', o_empty:'Panier vide — choisissez un produit ou une offre.',
@@ -1636,8 +1638,8 @@ const RULES = {
     diff:['⚖️ الفرق بين ATOM S3 و ATOM S2',`<p>ATOM S3 هو الأحدث والأقوى — شوف الفرق:</p><table class="fees df"><thead><tr><th></th><th class="df-best">⚡ ATOM S3<small>✅ الأفضل</small></th><th>ATOM S2</th></tr></thead><tbody><tr><th>الجيل</th><td><b>الجيل الثالث — الأحدث</b></td><td>الجيل الثاني</td></tr><tr><th>المعالج</th><td><b>S905Y4</b> — أقوى وأسرع</td><td>Cortex-A53</td></tr><tr><th>النظام</th><td><b>Android 14</b></td><td>Android 13</td></tr><tr><th>Bluetooth</th><td><b>6.0</b></td><td>5.0</td></tr><tr><th>Wi-Fi</th><td><b>Wi-Fi 6</b></td><td>Wi-Fi 6</td></tr><tr><th>الصورة</th><td><b>4K Ultra HD</b></td><td>4K HDR</td></tr><tr><th>التركيب</th><td><b>HDMI مباشر — بلا كابل</b></td><td>HDMI + كابل تمديد</td></tr><tr><th>الريموت</th><td>✅ بالصوت</td><td>✅ بالصوت</td></tr><tr><th>الضمان</th><td>1 سنة</td><td>1 سنة</td></tr><tr><th>السعر</th><td><b class="num">22,500 DA</b></td><td><b class="num">19,500 DA</b></td></tr></tbody></table><h4>🤔 واش نختار؟</h4><ul><li>تحب <b>الأحسن والأسرع</b>، Android 14 وBluetooth 6.0 → <b>ATOM S3</b> ⭐</li><li>ميزانيتك أصغر → <b>ATOM S2</b> (وعندك Silver سنة هدية)</li></ul><div class="df-go"><button type="button" class="btn btn-main" data-close data-add="atom_s3" data-go="1">نطلب S3</button><button type="button" class="btn btn-main" data-close data-add="atom_s2" data-go="1">نطلب S2</button></div>`],
     partner:['كن شريك ATOM',`<p>عندك محل، ولا تحب تبيع ATOM في ولايتك؟ ولّي <b>شريك ATOM</b> وربح معانا.</p>
 <h4>🤝 واش تربح؟</h4><ul><li><b>أسعار خاصة للشركاء</b> على الأجهزة والاشتراكات.</li><li>نبعثولك <b>السلعة</b> ونعاونوك في <b>التفعيل</b>.</li><li><b>دعم مباشر</b> على واتساب مع فريق ATOM.</li><li>نزيدو محلك في قائمة <b>نقاط البيع</b> على الموقع.</li></ul>
-<h4>📋 كيفاش؟</h4><p>بعثلنا على واتساب: اسمك، ولايتك، وواش عندك محل. نتصلو بيك ونشرحولك كل شي.</p>
-<p><a class="btn btn-main" style="width:100%" href="https://wa.me/213697605894?text=السلام%20عليكم،%20حاب%20نولّي%20شريك%20ATOM" target="_blank" rel="noopener">💬 نولّي شريك — راسلنا على واتساب</a></p>`],
+<h4>📋 كيفاش؟</h4><p>نختارو <b>شريك رسمي واحد برك في كل ولاية</b>. لازم سجل تجاري ساري ومحل تجاري. كل طلب يتدرس، ونتصلو غير بالملفات المقبولة.</p>
+<p><button type="button" class="btn btn-main" style="width:100%" data-pt="open">🤝 نبعث طلب الشراكة</button></p>`],
     team:['فريق ATOM',`<div class="team"><div class="tm"><i>HI</i><div><b>حسّاني محمد إسلام</b><small>Hassani Mohamed Islam</small><em>المؤسّس</em><p>مؤسّس ATOM وصاحب الرؤية — يقود الشركة ويشرف على تطوّرها.</p><a href="https://wa.me/213697605894" target="_blank" rel="noopener">💬 <span class="num" dir="ltr">0697 60 58 94</span></a></div></div><div class="tm"><i>SB</i><div><b>سليمة بريس</b><small>Salima Beris</small><em>مسؤولة خدمة العملاء — الجزائر</em><p>تتابع استفسارات العملاء في الجزائر وتحلّ مشاكلهم بسرعة واحترافية.</p><a href="https://wa.me/213540290775" target="_blank" rel="noopener">💬 <span class="num" dir="ltr">0540 29 07 75</span></a></div></div><div class="tm"><i>NM</i><div><b>نسيم محمد</b><small>Nasim Mohamed</small><em>خدمة العملاء — كندا</em><p>يقدّم الدعم الكامل للعملاء في كندا وأمريكا الشمالية.</p><a href="https://wa.me/15149128735" target="_blank" rel="noopener">💬 <span class="num" dir="ltr">+1 514 912-8735</span></a></div></div><div class="tm"><i>YT</i><div><b>يو تشنزان</b><small>Yu Tchenzan</small><em>المديرة التنفيذية للعمليات — الصين</em><p>تشرف على المصانع ومراقبة جودة التصنيع والمواد الأولية.</p><span class="tm-m">عضو في فريق ATOM</span></div></div><div class="tm"><i>SS</i><div><b>سيباستيان سيرفيه</b><small>Sebastien Servais</small><em>مصمّم الشركة</em><p>مسؤول عن الشعار والهوية البصرية لـ ATOM.</p><span class="tm-m">عضو في فريق ATOM</span></div></div><div class="tm"><i>FC</i><div><b>فابريس كامو</b><small>Fabrice Camus</small><em>محاسب الشركة</em><p>يدير الفوترة والمدفوعات الضريبية والتحليل المالي.</p><span class="tm-m">عضو في فريق ATOM</span></div></div></div>`]
   },
   fr: {
@@ -1689,8 +1691,8 @@ const RULES = {
     diff:['⚖️ ATOM S3 ou ATOM S2 ?',`<p>L’ATOM S3 est le plus récent et le plus puissant — voici la différence :</p><table class="fees df"><thead><tr><th></th><th class="df-best">⚡ ATOM S3<small>✅ Le meilleur</small></th><th>ATOM S2</th></tr></thead><tbody><tr><th>Génération</th><td><b>3ᵉ génération — la plus récente</b></td><td>2ᵉ génération</td></tr><tr><th>Processeur</th><td><b>S905Y4</b> — plus puissant</td><td>Cortex-A53</td></tr><tr><th>Système</th><td><b>Android 14</b></td><td>Android 13</td></tr><tr><th>Bluetooth</th><td><b>6.0</b></td><td>5.0</td></tr><tr><th>Wi-Fi</th><td><b>Wi-Fi 6</b></td><td>Wi-Fi 6</td></tr><tr><th>Image</th><td><b>4K Ultra HD</b></td><td>4K HDR</td></tr><tr><th>Branchement</th><td><b>HDMI direct — sans câble</b></td><td>HDMI + rallonge</td></tr><tr><th>Télécommande</th><td>✅ vocale</td><td>✅ vocale</td></tr><tr><th>Garantie</th><td>1 an</td><td>1 an</td></tr><tr><th>Prix</th><td><b class="num">22,500 DA</b></td><td><b class="num">19,500 DA</b></td></tr></tbody></table><h4>🤔 Lequel prendre ?</h4><ul><li>Vous voulez <b>le meilleur et le plus rapide</b>, Android 14 et Bluetooth 6.0 → <b>ATOM S3</b> ⭐</li><li>Petit budget → <b>ATOM S2</b> (avec 1 an de Silver offert)</li></ul><div class="df-go"><button type="button" class="btn btn-main" data-close data-add="atom_s3" data-go="1">Commander S3</button><button type="button" class="btn btn-main" data-close data-add="atom_s2" data-go="1">Commander S2</button></div>`],
     partner:['Devenir partenaire ATOM',`<p>Vous avez un magasin ou vous voulez vendre ATOM dans votre wilaya ? Devenez <b>partenaire ATOM</b> et gagnez avec nous.</p>
 <h4>🤝 Ce que vous gagnez</h4><ul><li><b>Prix spéciaux partenaires</b> sur les boîtiers et les abonnements.</li><li>On vous envoie la <b>marchandise</b> et on vous aide pour l’<b>activation</b>.</li><li><b>Support direct</b> sur WhatsApp avec l’équipe ATOM.</li><li>Votre magasin ajouté aux <b>points de vente</b> du site.</li></ul>
-<h4>📋 Comment ?</h4><p>Écrivez-nous sur WhatsApp : votre nom, votre wilaya et si vous avez un magasin. On vous rappelle pour tout expliquer.</p>
-<p><a class="btn btn-main" style="width:100%" href="https://wa.me/213697605894?text=Bonjour,%20je%20veux%20devenir%20partenaire%20ATOM" target="_blank" rel="noopener">💬 Devenir partenaire — WhatsApp</a></p>`],
+<h4>📋 Comment ?</h4><p>Nous sélectionnons <b>un seul partenaire officiel par wilaya</b>. Il faut un registre de commerce actif et un local commercial. Chaque candidature est étudiée : seuls les profils retenus sont contactés.</p>
+<p><button type="button" class="btn btn-main" style="width:100%" data-pt="open">🤝 Déposer ma candidature</button></p>`],
     team:['Équipe ATOM',`<div class="team"><div class="tm"><i>HI</i><div><b>Hassani Mohamed Islam</b><small>Fondateur</small><p>Fondateur d’ATOM et porteur de la vision : il dirige la société et son développement.</p><a href="https://wa.me/213697605894" target="_blank" rel="noopener">💬 <span class="num" dir="ltr">0697 60 58 94</span></a></div></div><div class="tm"><i>SB</i><div><b>Salima Beris</b><small>Service client — Algérie</small><p>Suit les demandes des clients en Algérie et règle leurs problèmes vite et bien.</p><a href="https://wa.me/213540290775" target="_blank" rel="noopener">💬 <span class="num" dir="ltr">0540 29 07 75</span></a></div></div><div class="tm"><i>NM</i><div><b>Nasim Mohamed</b><small>Service client — Canada</small><p>Accompagne les clients au Canada et en Amérique du Nord.</p><a href="https://wa.me/15149128735" target="_blank" rel="noopener">💬 <span class="num" dir="ltr">+1 514 912-8735</span></a></div></div><div class="tm"><i>YT</i><div><b>Yu Tchenzan</b><small>Directrice des opérations — Chine</small><p>Supervise les usines et le contrôle qualité de la fabrication.</p><span class="tm-m">Membre de l’équipe ATOM</span></div></div><div class="tm"><i>SS</i><div><b>Sebastien Servais</b><small>Designer</small><p>Responsable du logo et de l’identité visuelle d’ATOM.</p><span class="tm-m">Membre de l’équipe ATOM</span></div></div><div class="tm"><i>FC</i><div><b>Fabrice Camus</b><small>Comptable</small><p>Gère la facturation, les impôts et l’analyse financière.</p><span class="tm-m">Membre de l’équipe ATOM</span></div></div></div>`]
   }
 };
@@ -2756,6 +2758,191 @@ document.addEventListener('change', e => { if (e.target.id === 'wilaya' && e.tar
       try { await PanelStore.call('panel_eu_delete', { p_key: ED.key }); list(); } catch (x) { alert('Pas supprimé, réessayez.'); }
     }
   });
+})();
+</script>
+<style>/* v9.58 : Devenir partenaire ATOM */
+.pt-cta{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:16px;border-radius:18px;border:1.5px solid #3d63d8;background:linear-gradient(135deg,#1a3a8f55,#3d63d822);color:var(--text);text-align:start;cursor:pointer;font:inherit;animation:ptPulse 2.6s ease-in-out infinite}
+.pt-cta>span:first-child{font-size:30px}.pt-cta b{display:block;font-size:16px}.pt-cta small{display:block;opacity:.8;font-size:13px;margin-top:2px}.pt-cta em{margin-inline-start:auto;font-style:normal;font-size:24px;font-weight:800}
+@keyframes ptPulse{0%,100%{box-shadow:0 0 0 0 #3d63d855}50%{box-shadow:0 0 0 8px #3d63d800}}
+.pt{position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--ink,#050a18);color:var(--text,#fff);animation:ptIn .25s ease}
+@keyframes ptIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pt-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--ink,#050a18);border-bottom:1px solid #ffffff1a}
+.pt-top h3{margin:0;font-size:17px;flex:1}.pt-top button{width:40px;height:40px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff10;color:inherit;font-size:18px;cursor:pointer}
+.pt-in{max-width:640px;margin:0 auto;padding:16px 16px 70px}
+.pt-in>p{opacity:.85;margin:0 0 12px;line-height:1.5}
+.pt-steps{display:flex;gap:6px;margin:0 0 14px}.pt-steps i{flex:1;height:5px;border-radius:9px;background:#ffffff22}.pt-steps i.on{background:#3d63d8}
+.pt-q{width:100%;padding:13px 14px;border-radius:14px;border:1px solid #ffffff26;background:#ffffff0d;color:inherit;font:inherit;font-size:16px;margin-bottom:12px}
+.pt-leg{display:flex;gap:14px;font-size:13px;opacity:.85;margin:0 0 10px}.pt-leg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;background:#25d366}.pt-leg span.no::before{background:#ff5d5d}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pt-w{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 12px;border-radius:14px;border:1px solid #25d36655;background:#25d36612;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:transform .15s}
+.pt-w:active{transform:scale(.97)}.pt-w b{font-size:14px}.pt-w small{font-size:12px;color:#25d366;font-weight:700}
+.pt-w.no{border-color:#ff5d5d44;background:#ff5d5d10;opacity:.6;cursor:not-allowed}.pt-w.no small{color:#ff7b7b}
+.pt-chosen{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#25d36618;border:1px solid #25d36666;margin-bottom:14px}.pt-chosen b{flex:1}.pt-chosen button{border:0;background:none;color:#7aa2ff;font:inherit;cursor:pointer;text-decoration:underline}
+.pt-f{display:block;margin-bottom:12px}.pt-f span{display:block;font-size:13px;font-weight:700;margin-bottom:5px;opacity:.9}
+.pt-f input,.pt-f textarea{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid #ffffff26;background:#ffffff0d;color:inherit;font:inherit;font-size:16px}
+.pt-f textarea{min-height:140px;resize:vertical}.pt-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt-cnt{display:block;text-align:end;font-size:12px;opacity:.7;margin-top:4px}
+.pt-err{padding:11px 14px;border-radius:12px;background:#ff5d5d1f;border:1px solid #ff5d5d66;margin:0 0 12px}
+.pt-send{width:100%;padding:16px;border:0;border-radius:16px;background:#3d63d8;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.pt-send:disabled{opacity:.6}
+.pt-ok{text-align:center;padding:30px 10px}.pt-ok div{font-size:64px;animation:ptPop .5s ease}.pt-ok h3{font-size:22px;margin:10px 0}
+@keyframes ptPop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pt-hero{text-align:center;padding:6px 0 8px}.pt-hero>div{font-size:52px;animation:ptPop .5s ease}.pt-hero h3{margin:6px 0}.pt-hero p{opacity:.85;line-height:1.55;margin:0}
+.pt-box{padding:14px 16px;border-radius:18px;background:var(--card,#0e1730);border:1px solid #ffffff1a;margin:12px 0}.pt-box h4{margin:0 0 8px;font-size:15px}
+.pt-ul{margin:0;padding-inline-start:20px;line-height:1.6;font-size:14px}.pt-ul li{margin:3px 0}
+.pt-chk{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff1f;margin:4px 0 12px;font-size:13px;line-height:1.45;cursor:pointer}.pt-chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#3d63d8}
+html[data-theme="light"] .pt-box{background:#fff;border-color:#dfe5f2}
+.pt-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff3b3b;color:#fff;font-size:11px;font-style:normal;font-weight:800;line-height:18px;text-align:center}
+#pnPt{position:relative}
+.pt-seg{display:flex;gap:6px;margin-bottom:12px;overflow:auto}.pt-seg button{flex:none;padding:8px 12px;border-radius:20px;border:1px solid #ffffff26;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}.pt-seg button.on{background:#3d63d8;border-color:#3d63d8}
+.pt-card{padding:14px;border-radius:18px;background:var(--card,#0e1730);border:1px solid #ffffff1a;margin-bottom:12px}
+.pt-card.new{border-color:#3d63d8}.pt-card h4{margin:0 0 4px;font-size:16px}.pt-card .pt-meta{font-size:13px;opacity:.8;margin-bottom:8px}
+.pt-card .pt-msg{white-space:pre-wrap;padding:10px 12px;border-radius:12px;background:#ffffff0a;font-size:14px;line-height:1.5;margin:8px 0}
+.pt-st{display:inline-block;padding:3px 9px;border-radius:9px;font-size:12px;font-weight:800}.pt-st.new{background:#3d63d833;color:#9db6ff}.pt-st.accepted{background:#25d36626;color:#3ee07d}.pt-st.refused{background:#ff5d5d22;color:#ff8a8a}
+.pt-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pt-acts a,.pt-acts button{flex:1 1 auto;padding:10px 12px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0d;color:inherit;font:inherit;font-size:13px;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
+.pt-acts .ok{background:#25d36626;border-color:#25d36666}.pt-acts .wa{background:#25d366;color:#04210f;border-color:#25d366}
+html[data-theme="light"] .pt,html[data-theme="light"] .pt-top{background:#f4f6fb;color:#0b1430}
+html[data-theme="light"] .pt-card{background:#fff;border-color:#dfe5f2}
+html[data-theme="light"] .pt-f input,html[data-theme="light"] .pt-f textarea,html[data-theme="light"] .pt-q{background:#fff;border-color:#cfd7ea}
+@media(max-width:420px){.pt-2{grid-template-columns:1fr}.pt-grid{grid-template-columns:1fr 1fr}}
+</style>
+<script>/* ===== v9.58 : Devenir partenaire ATOM — 69 wilayas, une wilaya = un partenaire ===== */
+(function(){
+  const NEW = [['59','Aflou','أفلو'],['60','El Abiodh Sidi Cheikh','الأبيض سيدي الشيخ'],['61','El Aricha','العريشة'],['62','El Kantara','القنطرة'],['63','Barika','بريكة'],['64','Bou Saâda','بوسعادة'],['65','Bir El Ater','بئر العاتر'],['66','Ksar El Boukhari','قصر البخاري'],['67','Ksar Chellala','قصر الشلالة'],['68','Aïn Oussara','عين وسارة'],['69','Messaad','مسعد']];
+  const W69 = () => [...(window.WILAYAS || []), ...NEW];
+  const DEMO = !LIVE || /github\.io$/.test(location.hostname);
+  const DKEY = 'atom-pt-demo';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const call = (fn, body) => fetch(`${CONFIG.url}/rest/v1/rpc/${fn}`, { method:'POST', headers:{ 'Content-Type':'application/json', apikey: CONFIG.key, Authorization:`Bearer ${CONFIG.key}` }, body: JSON.stringify(body || {}) }).then(r => r.json().then(j => { if (!r.ok || j === false || (j && j.error)) throw new Error((j && j.error) || r.status); return j; }));
+  const demoList = () => { try { return JSON.parse(localStorage.getItem(DKEY) || '[]'); } catch (e) { return []; } };
+  const demoSave = l => { try { localStorage.setItem(DKEY, JSON.stringify(l)); } catch (e) {} };
+  const T = {
+    fr:{ i0:'Étape 1 — Les conditions', ip:'Devenir partenaire officiel ATOM, c’est représenter la marque dans votre wilaya. Pour garantir la qualité de service à nos clients, <b>nous sélectionnons nos partenaires avec soin</b> : toutes les candidatures ne sont pas retenues.', ih:'Profil recherché', il:['Un <b>registre de commerce actif</b> (obligatoire)','Un <b>local commercial</b> ouvert au public','Une expérience dans la vente (électronique, téléphonie, informatique, TV…)','Le sens du service client et du sérieux','Être disponible pour l’installation et le suivi des clients de votre wilaya'], gh:'Ce qu’ATOM vous apporte', gl:['Exclusivité : <b>un seul partenaire par wilaya</b>','Prix partenaires sur les boîtiers et les abonnements','Accompagnement pour l’activation et support direct de l’équipe','Votre magasin affiché dans les points de vente du site'], ih2:'Comment ça se passe', il2:['Vous choisissez votre wilaya et vous déposez votre dossier','Notre équipe étudie votre candidature et vérifie votre registre de commerce','Si votre profil est retenu, nous vous contactons pour un entretien'], go:'Je remplis les conditions — commencer',
+         t:'🤝 Candidature partenaire ATOM', s1:'Étape 2 — Votre wilaya', s1p:'ATOM ne retient qu’un seul partenaire officiel par wilaya. Choisissez la vôtre parmi les wilayas encore disponibles.', q:'🔎 Chercher une wilaya…', yes:'Disponible', no:'Déjà pris', leg1:'Disponible', leg2:'Déjà un partenaire',
+         s2:'Étape 3 — Votre dossier', ch:'Changer', cf:'Je confirme que les informations sont exactes, que je dispose d’un registre de commerce actif et d’un local commercial. Je comprends que ma candidature sera étudiée et qu’elle peut être refusée.', fn:'Prénom', ln:'Nom', em:'Adresse e-mail', ph:'Numéro de téléphone', rc:'Numéro du registre de commerce', msg:'Lettre de présentation', msgp:'Présentez votre activité de façon professionnelle : nom et adresse de votre magasin, depuis combien de temps vous êtes en activité, votre expérience dans la vente d’appareils / d’abonnements, votre clientèle, et pourquoi ATOM devrait vous choisir.', min:'minimum 80 caractères',
+         send:'📨 Soumettre ma candidature', sending:'Envoi…', okT:'Candidature reçue', okP:'Merci {n}. Votre dossier va être étudié par notre équipe. Toutes les candidatures sont examinées avec attention : si votre profil est retenu, nous vous contacterons par téléphone ou par e-mail.', back:'Retour au site',
+         e:{ name:'Écrivez votre prénom et votre nom.', email:'Adresse e-mail pas valide.', phone:'Numéro pas valide (ex : 0550 12 34 56).', rc:'Écrivez votre numéro du registre de commerce.', msg:'Votre lettre de présentation est trop courte (80 caractères minimum).', ok:'Cochez les conditions pour continuer.', taken:'Désolé, cette wilaya vient d’être prise. Choisissez-en une autre.', 'too many':'Vous avez déjà envoyé plusieurs demandes aujourd’hui.', net:'Pas envoyé. Vérifiez internet et réessayez.' } },
+    ar:{ i0:'المرحلة 1 — الشروط', ip:'تولّي شريك رسمي لـ ATOM معناها تمثّل العلامة في ولايتك. باش نضمنو خدمة مليحة لزبائننا، <b>نختارو شركائنا بعناية</b>: ماشي كل الطلبات تتقبل.', ih:'الملف المطلوب', il:['<b>سجل تجاري ساري</b> (إجباري)','<b>محل تجاري</b> مفتوح للناس','خبرة في البيع (إلكترونيك، هواتف، إعلام آلي، تلفزيون…)','الجدية وحسن التعامل مع الزبائن','تكون متوفر للتركيب ومتابعة زبائن ولايتك'], gh:'واش تقدملك ATOM', gl:['حصرية: <b>شريك واحد برك في كل ولاية</b>','أسعار الشركاء على الأجهزة والاشتراكات','مرافقة في التفعيل ودعم مباشر من الفريق','محلك يبان في نقاط البيع على الموقع'], ih2:'كيفاش تمشي', il2:['تختار ولايتك وتبعث ملفك','الفريق يدرس طلبك ويتأكد من السجل التجاري','إذا تقبّل ملفك، نتصلو بيك لمقابلة'], go:'عندي الشروط — نبدا',
+         t:'🤝 طلب شراكة ATOM', s1:'المرحلة 2 — ولايتك', s1p:'ATOM تختار شريك رسمي واحد برك في كل ولاية. اختار ولايتك من الولايات اللي مازالت متوفرة.', q:'🔎 ابحث على ولاية…', yes:'متوفرة', no:'محجوزة', leg1:'متوفرة', leg2:'عندها شريك',
+         s2:'المرحلة 3 — ملفك', ch:'بدّل', cf:'نأكد بلي المعلومات صحيحة، وعندي سجل تجاري ساري ومحل تجاري. ونفهم بلي طلبي راح يتدرس ويمكن يتقبل ولا يترفض.', fn:'الاسم', ln:'اللقب', em:'البريد الإلكتروني', ph:'رقم الهاتف', rc:'رقم السجل التجاري', msg:'رسالة التعريف', msgp:'عرّف بنشاطك بطريقة احترافية: اسم وعنوان محلك، من وقتاش راك تخدم، خبرتك في بيع الأجهزة والاشتراكات، زبائنك، وعلاش ATOM لازم تختارك.', min:'على الأقل 80 حرف',
+         send:'📨 ابعث الطلب', sending:'جاري الإرسال…', okT:'وصلنا طلبك', okP:'شكراً {n}. فريقنا راح يدرس ملفك بعناية. إذا تقبّل ملفك، نتصلو بيك بالهاتف ولا بالإيميل.', back:'رجوع للموقع',
+         e:{ name:'اكتب الاسم واللقب.', email:'البريد الإلكتروني ماشي صحيح.', phone:'الرقم ماشي صحيح (مثال: 0550 12 34 56).', rc:'اكتب رقم السجل التجاري.', msg:'رسالة التعريف قصيرة بزاف (80 حرف على الأقل).', ok:'أكّد الشروط باش تكمل.', taken:'سمحلنا، هاد الولاية تحجزت. اختار ولاية أخرى.', 'too many':'بعثت بزاف الطلبات اليوم.', net:'ما تبعثش. شوف الأنترنت وعاود.' } } };
+  let W = null, TAKEN = ['31','48'], PICK = null;
+  const x = () => T[lang === 'ar' ? 'ar' : 'fr'];
+  const wName = w => lang === 'ar' ? w[2] : w[1];
+  function shell(title, inner){
+    if (!W) { W = document.createElement('div'); W.className = 'pt'; document.body.appendChild(W); document.body.style.overflow = 'hidden'; }
+    W.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    W.innerHTML = `<div class="pt-top"><button type="button" data-ptx="close" aria-label="Fermer">✕</button><h3>${title}</h3></div><div class="pt-in">${inner}</div>`;
+    W.scrollTop = 0;
+  }
+  function close(){ if (W) W.remove(); W = null; document.body.style.overflow = ''; }
+  async function step1(){
+    if (typeof closeSheet === 'function') closeSheet();
+    const L = x();
+    shell(L.t, '<p>…</p>');
+    if (DEMO) TAKEN = [...new Set(['31','48', ...demoList().filter(r => r.status === 'accepted').map(r => r.code)])];
+    else { try { TAKEN = await call('partner_taken'); } catch (e) {} }
+    const grid = W69().map(w => { const no = TAKEN.includes(w[0]); return `<button type="button" class="pt-w${no ? ' no' : ''}" data-ptw="${w[0]}" data-q="${esc((w[0] + ' ' + w[1] + ' ' + w[2]).toLowerCase())}"${no ? ' aria-disabled="true"' : ''}><b>${w[0]} · ${esc(wName(w))}</b><small>${no ? '🔒 ' + L.no : '✓ ' + L.yes}</small></button>`; }).join('');
+    shell(L.t, `<div class="pt-steps"><i class="on"></i><i class="on"></i><i></i></div><h3 style="margin:0 0 6px">${L.s1}</h3><p>${L.s1p}</p>
+      <input class="pt-q" id="ptQ" type="search" placeholder="${L.q}" autocomplete="off"><div class="pt-leg"><span>${L.leg1}</span><span class="no">${L.leg2}</span></div><div class="pt-grid" id="ptGrid">${grid}</div>`);
+  }
+  function intro(){
+    if (typeof closeSheet === 'function') closeSheet();
+    const L = x(), li = a => '<ul class="pt-ul">' + a.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    shell(L.t, `<div class="pt-steps"><i class="on"></i><i></i><i></i></div><div class="pt-hero"><div>🤝</div><h3>${L.i0}</h3><p>${L.ip}</p></div>
+      <div class="pt-box"><h4>📋 ${L.ih}</h4>${li(L.il)}</div><div class="pt-box"><h4>⭐ ${L.gh}</h4>${li(L.gl)}</div><div class="pt-box"><h4>🔎 ${L.ih2}</h4><ol class="pt-ul">${L.il2.map(t => `<li>${t}</li>`).join('')}</ol></div>
+      <button type="button" class="pt-send" data-ptx="go">${L.go}</button>`);
+  }
+  function step2(code){
+    const L = x(), w = W69().find(v => v[0] === code); if (!w) return; PICK = w;
+    shell(L.t, `<div class="pt-steps"><i class="on"></i><i class="on"></i><i class="on"></i></div><h3 style="margin:0 0 10px">${L.s2}</h3>
+      <div class="pt-chosen"><span>📍</span><b>${w[0]} · ${esc(wName(w))}</b><button type="button" data-ptx="wil">${L.ch}</button></div>
+      <form id="ptForm" novalidate>
+        <div class="pt-2"><label class="pt-f"><span>${L.fn}</span><input name="first" required maxlength="60" autocomplete="given-name"></label><label class="pt-f"><span>${L.ln}</span><input name="last" required maxlength="60" autocomplete="family-name"></label></div>
+        <label class="pt-f"><span>${L.em}</span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
+        <label class="pt-f"><span>${L.ph}</span><input name="phone" type="tel" inputmode="tel" required maxlength="14" placeholder="0550 12 34 56" autocomplete="tel" dir="ltr"></label>
+        <label class="pt-f"><span>${L.rc}</span><input name="rc" required maxlength="40" dir="ltr" placeholder="ex : 31/00-1234567 B 21"></label>
+        <label class="pt-f"><span>${L.msg}</span><textarea name="msg" required maxlength="1500" placeholder="${esc(L.msgp)}"></textarea><small class="pt-cnt" id="ptCnt">0 / 80 — ${L.min}</small></label>
+        <label class="pt-chk"><input type="checkbox" name="ok"><span>${L.cf}</span></label>
+        <p class="pt-err" id="ptErr" hidden></p>
+        <button class="pt-send" type="submit">${L.send}</button>
+      </form>`);
+  }
+  async function submit(f){
+    const L = x(), err = W.querySelector('#ptErr'), b = f.querySelector('.pt-send');
+    const v = k => f.elements[k].value.trim(), phone = v('phone').replace(/\D/g, '');
+    const show = k => { err.textContent = L.e[k] || L.e.net; err.hidden = false; err.scrollIntoView({ behavior:'smooth', block:'center' }); };
+    if (v('first').length < 2 || v('last').length < 2) return show('name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return show('email');
+    if (!/^0[2-7]\d{8}$/.test(phone)) return show('phone');
+    if (v('rc').length < 5) return show('rc');
+    if (v('msg').length < 80) return show('msg');
+    if (!f.elements.ok.checked) return show('ok');
+    err.hidden = true; b.disabled = true; b.textContent = L.sending;
+    const body = { p_wil: PICK[0], p_wilaya: PICK[0] + ' - ' + PICK[1], p_first: v('first'), p_last: v('last'), p_email: v('email'), p_phone: phone, p_rc: v('rc'), p_msg: v('msg') };
+    try {
+      if (DEMO) { await new Promise(r => setTimeout(r, 700)); const l = demoList(); l.unshift({ id: 'p' + Date.now(), date: new Date().toISOString(), code: PICK[0], wilaya: body.p_wilaya, first: body.p_first, last: body.p_last, email: body.p_email, phone, rc: body.p_rc, msg: body.p_msg, status: 'new' }); demoSave(l); }
+      else await call('submit_partner', body);
+      shell(L.t, `<div class="pt-ok"><div>🤝</div><h3>${L.okT}</h3><p>${esc(L.okP.replace('{n}', v('first')))}</p><p style="margin-top:22px"><button type="button" class="pt-send" data-ptx="close">${L.back}</button></p>${DEMO ? '<p style="margin-top:14px"><button type="button" class="pt-send" style="background:#25d366;color:#04210f" data-ptx="panel">👀 Aperçu : voir la demande dans le panel</button></p>' : ''}</div>`);
+    } catch (e) { b.disabled = false; b.textContent = L.send; show(String(e.message || '')); if (String(e.message) === 'taken') setTimeout(step1, 1500); }
+  }
+
+  /* ---------- panel : les demandes reçues ---------- */
+  let LIST = [], FILTER = 'new';
+  const ST = { new:'🆕 Nouvelle', accepted:'✅ Acceptée', refused:'❌ Refusée' };
+  async function load(){ if (DEMO) return demoList(); return await PanelStore.call('panel_partners', {}); }
+  function badge(){ const n = LIST.filter(r => r.status === 'new').length, el = document.getElementById('pnPtN'); if (el) { el.hidden = !n; el.textContent = n; } }
+  async function refreshBadge(){ try { LIST = await load(); badge(); } catch (e) {} }
+  function card(r){
+    const d = new Date(r.date), wa = '213' + String(r.phone).replace(/^0/, '');
+    const hello = encodeURIComponent(`Bonjour ${r.first}, c’est Atom (ATOM). J’ai bien reçu votre demande de partenaire pour la wilaya ${r.wilaya}.`);
+    return `<div class="pt-card ${r.status}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h4>📍 ${esc(r.wilaya)}</h4><span class="pt-st ${r.status}">${ST[r.status] || r.status}</span></div>
+      <div class="pt-meta"><b>${esc(r.first)} ${esc(r.last)}</b> · ${d.toLocaleDateString('fr-FR')} ${d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' })}<br>📞 <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> · ✉️ <a href="mailto:${esc(r.email)}">${esc(r.email)}</a><br>🧾 RC : <b>${esc(r.rc)}</b></div>
+      <div class="pt-msg">${esc(r.msg)}</div>
+      <div class="pt-acts"><a class="wa" href="https://wa.me/${wa}?text=${hello}" target="_blank" rel="noopener">💬 WhatsApp</a><a href="mailto:${esc(r.email)}?subject=${encodeURIComponent('ATOM — votre demande de partenaire')}">✉️ E-mail</a><a href="tel:${esc(r.phone)}">📞 Appeler</a></div>
+      <div class="pt-acts">${r.status !== 'accepted' ? `<button type="button" class="ok" data-pts="accepted" data-id="${r.id}">✅ Accepter</button>` : ''}${r.status !== 'refused' ? `<button type="button" data-pts="refused" data-id="${r.id}">❌ Refuser</button>` : ''}${r.status !== 'new' ? `<button type="button" data-pts="new" data-id="${r.id}">↩️ Remettre en attente</button>` : ''}<button type="button" data-pts="deleted" data-id="${r.id}">🗑️</button></div></div>`;
+  }
+  function render(){
+    const n = s => LIST.filter(r => r.status === s).length;
+    const rows = LIST.filter(r => FILTER === 'all' || r.status === FILTER);
+    const inner = `<p>Les demandes envoyées depuis « Devenir partenaire » sur le site. Quand vous <b>acceptez</b> une demande, sa wilaya passe en « Déjà pris » sur le site.</p>
+      <div class="pt-seg">${[['new', '🆕 Nouvelles (' + n('new') + ')'], ['accepted', '✅ Acceptées (' + n('accepted') + ')'], ['refused', '❌ Refusées (' + n('refused') + ')'], ['all', 'Toutes (' + LIST.length + ')']].map(([k, l]) => `<button type="button" class="${k === FILTER ? 'on' : ''}" data-ptf="${k}">${l}</button>`).join('')}</div>
+      ${rows.length ? rows.map(card).join('') : '<p style="opacity:.7;text-align:center;padding:30px 0">Aucune demande ici pour le moment.</p>'}`;
+    const keep = lang; lang = 'fr'; shell('🤝 Demandes de partenaires', inner); lang = keep; W.dir = 'ltr';
+    badge();
+  }
+  async function panel(){
+    const keep = lang; lang = 'fr'; shell('🤝 Demandes de partenaires', '<p>Chargement…</p>'); lang = keep; W.dir = 'ltr';
+    try { LIST = await load(); render(); } catch (e) { W.querySelector('.pt-in').innerHTML = '<p>Pas chargé (réservé au code patron). Vérifiez internet et réessayez.</p>'; }
+  }
+  let sure = 0;
+  async function setStatus(id, st, btn){
+    if (st === 'deleted' && Date.now() - sure > 4000) { sure = Date.now(); btn.textContent = '⚠️ Encore'; return; }
+    const r = LIST.find(v => v.id === id); if (!r) return;
+    try { if (DEMO) { const l = demoList().map(v => v.id === id ? { ...v, status: st } : v).filter(v => v.status !== 'deleted'); demoSave(l); } else await PanelStore.call('panel_partner_set', { p_id: id, p_status: st }); }
+    catch (e) { alert('Pas enregistré, réessayez.'); return; }
+    if (st === 'deleted') LIST = LIST.filter(v => v.id !== id); else r.status = st;
+    render();
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-pt="open"]')) { e.preventDefault(); return intro(); }
+    if (e.target.closest('#pnPt')) return panel();
+    if (!W || !W.contains(e.target)) return;
+    const a = e.target.closest('[data-ptx]'); if (a) { const k = a.dataset.ptx; if (k === 'close') close(); else if (k === 'wil') step1(); else if (k === 'go') step1(); else if (k === 'back') intro(); else if (k === 'panel') panel(); return; }
+    const w = e.target.closest('[data-ptw]'); if (w) { if (!w.classList.contains('no')) step2(w.dataset.ptw); return; }
+    const f = e.target.closest('[data-ptf]'); if (f) { FILTER = f.dataset.ptf; return render(); }
+    const s = e.target.closest('[data-pts]'); if (s) return setStatus(s.dataset.id, s.dataset.pts, s);
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'ptQ') { const q = e.target.value.trim().toLowerCase(); W.querySelectorAll('.pt-w').forEach(b => { b.hidden = q && !b.dataset.q.includes(q); }); }
+    if (W && e.target.name === 'msg' && e.target.form && e.target.form.id === 'ptForm') { const n = e.target.value.trim().length, c = W.querySelector('#ptCnt'); c.textContent = `${n} / 80 — ${x().min}`; c.style.color = n >= 80 ? '#25d366' : ''; }
+  });
+  document.addEventListener('submit', e => { if (e.target.id === 'ptForm') { e.preventDefault(); submit(e.target); } });
+  if (location.hash === '#partenaire-form') setTimeout(intro, 400);
+  // badge rouge sur 🤝 quand le panel s'ouvre
+  const pn = document.getElementById('pn');
+  if (pn) new MutationObserver(() => { if (!pn.hidden) refreshBadge(); }).observe(pn, { attributes: true, attributeFilter: ['hidden'] });
 })();
 </script>
 </body></html>
