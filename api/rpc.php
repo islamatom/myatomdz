@@ -184,6 +184,7 @@ switch ($fn) {
   case 'panel_set_secret': {
     admin($b['p_code'] ?? '');
     $k = (string)($b['p_name'] ?? ''); $v = trim((string)($b['p_val'] ?? ''));
+    if (in_array($k, ['smtp_user', 'notify_email', 'brevo_sender'], true)) $v = trim(preg_replace('/^mailto:/i', '', $v));
     if (!in_array($k, ['sumup_key', 'sumup_merchant', 'brevo_key', 'brevo_sender', 'notify_email', 'dhd_token', 'smtp_user', 'smtp_pass', 'mr_login', 'mr_password', 'mr_customer'], true) || strlen($v) > 600) fail('bad');
     if ($v === '') q("DELETE FROM site_secrets WHERE k = ?", [$k]); else q("REPLACE INTO site_secrets (k, val) VALUES (?, ?)", [$k, $v]);
     // le code enseigne Mondial Relay sert aussi à la carte des Points Relais du site (pas secret)

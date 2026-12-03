@@ -53,7 +53,10 @@ function next_order_no(): string {
 }
 function setting(string $k) { $r = one("SELECT val FROM site_settings WHERE k = ?", [$k]); return $r ? json_decode($r['val'], true) : null; }
 // clé privée : d'abord celle collée dans le panel (table site_secrets), sinon celle du fichier de config
-function secret(string $k): string { global $CFG; $r = one("SELECT val FROM site_secrets WHERE k = ?", [$k]); return $r ? (string)$r['val'] : (string)($CFG[$k] ?? ''); }
+function secret(string $k): string { global $CFG; $r = one("SELECT val FROM site_secrets WHERE k = ?", [$k]); $v = $r ? (string)$r['val'] : (string)($CFG[$k] ?? '');
+  // une adresse copiée depuis un lien arrive parfois en « mailto:info@… » : on garde seulement l'adresse
+  if (in_array($k, ['smtp_user', 'notify_email', 'brevo_sender'], true)) $v = trim(preg_replace('/^\s*mailto:/i', '', $v));
+  return $v; }
 
 // e-mail : par Brevo si la clé est collée sur /cles/, sinon par le serveur Hostinger. Ne bloque jamais rien.
 function send_mail(string $to, string $toName, string $subject, string $html): bool {
