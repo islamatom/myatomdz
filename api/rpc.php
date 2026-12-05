@@ -39,6 +39,25 @@ function lines_from(array $items, string $table, string $priceCol): array {
 // wilayas déjà prises : Oran (31), Relizane (48) + chaque partenaire accepté
 // pays ouverts à l'importation (liste choisie par ATOM, la même que sur le site)
 const PT_COUNTRIES = ['FR','BE','DE','NL','LU','CH','IT','ES','PT','GB','IE','AT','DK','SE','NO','FI','PL','CZ','RO','GR','TR','TN','LY','EG','MR','SN','ML','NE','CI','CM','NG','GH','KE','ZA','SA','QA','KW','BH','OM','JO','LB','IQ','SY','PS','YE','CA','US','BR','AR','MX','RU','UA','AZ','KZ','CN','JP','KR','IN','PK','MY','ID','AU'];
+// vérifie une demande partenaire / importation et renvoie la ligne prête à enregistrer
+function pt_check(array $b): array {
+  $imp = ($b['p_type'] ?? '') === 'import';
+  $code = $imp ? strtoupper(substr(preg_replace('/[^A-Za-z]/', '', (string)($b['p_wil'] ?? '')), 0, 2)) : sprintf('%02d', (int)($b['p_wil'] ?? 0));
+  $co = cut($b['p_co'] ?? '', 80);
+  $first = cut($b['p_first'] ?? '', 60); $last = cut($b['p_last'] ?? '', 60);
+  $email = cut($b['p_email'] ?? '', 120); $phone = preg_replace('/\D/', '', (string)($b['p_phone'] ?? '')); if ($imp) $phone = '+' . preg_replace('/^00/', '', $phone);
+  $rc = cut($b['p_rc'] ?? '', 40); $msg = cut($b['p_msg'] ?? '', 1500);
+  if ($imp ? !in_array($code, PT_COUNTRIES, true) : ((int)$code < 1 || (int)$code > 69)) fail('wilaya');
+  if (!$imp && in_array($code, partner_taken(), true)) fail('taken');
+  if ($imp && mb_strlen($co) < 2) fail('co');
+  if (mb_strlen($first) < 2 || mb_strlen($last) < 2) fail('name');
+  if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email');
+  if (!preg_match($imp ? '/^\+[0-9]{8,15}$/' : '/^0[2-7][0-9]{8}$/', $phone)) fail('phone');
+  if (mb_strlen($rc) < ($imp ? 3 : 5)) fail('rc');
+  if (mb_strlen($msg) < 80) fail('msg');
+  return ['type' => $imp ? 'import' : 'dz', 'company' => $co, 'wil_code' => $code, 'wilaya' => cut($b['p_wilaya'] ?? $code, 60), 'first_name' => $first, 'last_name' => $last,
+          'email' => $email, 'phone' => $phone, 'rc' => $rc, 'message' => $msg];
+}
 function partner_taken(): array {
   $t = ['31', '48'];
   try { foreach (q("SELECT DISTINCT wil_code FROM partner_requests WHERE status = 'accepted'")->fetchAll() as $r) $t[] = $r['wil_code']; } catch (Throwable $e) {}
@@ -200,35 +219,34 @@ switch ($fn) {
   // ---------- v9.58 : « Devenir partenaire ATOM » (une wilaya = un partenaire) ----------
   case 'partner_taken': out(partner_taken());
 
+  // enregistre la demande (panel 🤝) — sans e-mail ; l'e-mail part seulement si le candidat choisit « Envoyer par e-mail »
   case 'submit_partner': {
-    $imp = ($b['p_type'] ?? '') === 'import';
-    $code = $imp ? strtoupper(substr(preg_replace('/[^A-Za-z]/', '', (string)($b['p_wil'] ?? '')), 0, 2)) : sprintf('%02d', (int)($b['p_wil'] ?? 0));
-    $co = cut($b['p_co'] ?? '', 80);
-    $first = cut($b['p_first'] ?? '', 60); $last = cut($b['p_last'] ?? '', 60);
-    $email = cut($b['p_email'] ?? '', 120); $phone = preg_replace('/\D/', '', (string)($b['p_phone'] ?? '')); if ($imp) $phone = '+' . preg_replace('/^00/', '', $phone);
-    $rc = cut($b['p_rc'] ?? '', 40); $msg = cut($b['p_msg'] ?? '', 1500);
-    if ($imp ? !in_array($code, PT_COUNTRIES, true) : ((int)$code < 1 || (int)$code > 69)) fail('wilaya');
-    if (!$imp && in_array($code, partner_taken(), true)) fail('taken');
-    if ($imp && mb_strlen($co) < 2) fail('co');
-    if (mb_strlen($first) < 2 || mb_strlen($last) < 2) fail('name');
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email');
-    if (!preg_match($imp ? '/^\+[0-9]{8,15}$/' : '/^0[2-7][0-9]{8}$/', $phone)) fail('phone');
-    if (mb_strlen($rc) < ($imp ? 3 : 5)) fail('rc');
-    if (mb_strlen($msg) < 80) fail('msg');
-    if ((int)one("SELECT COUNT(*) c FROM partner_requests WHERE phone = ? AND created_at > (UTC_TIMESTAMP() - INTERVAL 1 DAY)", [$phone])['c'] >= 3) fail('too many');
-    $r = ['id' => uuid(), 'created_at' => now(), 'type' => $imp ? 'import' : 'dz', 'company' => $co, 'wil_code' => $code, 'wilaya' => cut($b['p_wilaya'] ?? $code, 60), 'first_name' => $first, 'last_name' => $last,
-          'email' => $email, 'phone' => $phone, 'rc' => $rc, 'message' => $msg, 'status' => 'new'];
-    q('INSERT INTO partner_requests (`' . implode('`,`', array_keys($r)) . '`) VALUES (' . implode(',', array_fill(0, count($r), '?')) . ')', array_values($r));
+    $r = pt_check($b);
+    try {
+      if ((int)one("SELECT COUNT(*) c FROM partner_requests WHERE phone = ? AND created_at > (UTC_TIMESTAMP() - INTERVAL 1 DAY)", [$r['phone']])['c'] >= 3) fail('too many');
+      $r = ['id' => uuid(), 'created_at' => now()] + $r + ['status' => 'new'];
+      q('INSERT INTO partner_requests (`' . implode('`,`', array_keys($r)) . '`) VALUES (' . implode(',', array_fill(0, count($r), '?')) . ')', array_values($r));
+    } catch (PDOException $e) { /* table pas encore créée : la demande part quand même par e-mail / WhatsApp */ }
+    out(['ok' => true]);
+  }
+  // « Envoyer par e-mail » : la demande part directement sur l'adresse du patron (panel 🔑) + accusé de réception au candidat
+  case 'partner_mail': {
+    $r = pt_check($b); $imp = $r['type'] === 'import';
+    $f = sys_get_temp_dir() . '/ptm_' . md5(($_SERVER['REMOTE_ADDR'] ?? '') . date('Ymd'));
+    $n = (int)@file_get_contents($f); if ($n >= 5) fail('too many'); @file_put_contents($f, (string)($n + 1));
+    $tos = alert_recipients(); if (!$tos) fail('no mail', 503);
     $html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111"><h2 style="margin:0 0 8px">' . ($imp ? '🌍 Nouvelle demande d’importation' : '🤝 Nouvelle demande de partenaire') . '</h2>'
-      . '<p style="font-size:18px"><b>📍 ' . h($r['wilaya']) . '</b></p>'
-      . '<p><b>' . h($first . ' ' . $last) . '</b><br>📞 ' . h($phone) . '<br>✉️ ' . h($email) . ($co ? '<br>🏢 ' . h($co) : '') . '<br>🧾 ' . ($imp ? 'N° société' : 'Registre du commerce') . ' : ' . h($rc) . '</p>'
-      . '<p style="padding:12px;border-left:4px solid #3d63d8;background:#f3f6ff;white-space:pre-wrap">' . h($msg) . '</p>'
-      . '<p><a href="https://atomdz.com">Ouvrir le panel</a> · <a href="https://wa.me/' . ($imp ? substr($phone, 1) : '213' . substr($phone, 1)) . '">Répondre sur WhatsApp</a></p></div>';
-    foreach (alert_recipients() as $to) send_mail($to, 'Atom', ($imp ? '🌍 Importation ' : '🤝 Partenaire ') . $r['wilaya'] . ' — ' . $first . ' ' . $last, $html);
-    send_mail($email, $first . ' ' . $last, 'ATOM — demande de partenariat reçue',
-      '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111"><h2 style="margin:0 0 8px">Merci ' . h($first) . ' 🤝</h2>'
-      . '<p>Nous avons bien reçu votre demande pour devenir <b>partenaire ATOM</b> dans la wilaya <b>' . h($r['wilaya']) . '</b>.</p>'
-      . '<p>Notre équipe vérifie votre dossier et vous répond très vite par téléphone ou par e-mail.</p><p>— L\'équipe ATOM · <a href="https://atomdz.com">atomdz.com</a></p></div>');
+      . '<p style="font-size:18px"><b>' . ($imp ? '' : '📍 ') . h($r['wilaya']) . '</b></p>'
+      . '<p><b>' . h($r['last_name'] . ' ' . $r['first_name']) . '</b><br>📞 ' . h($r['phone']) . '<br>✉️ ' . h($r['email']) . ($r['company'] ? '<br>🏢 ' . h($r['company']) : '') . '<br>🧾 ' . ($imp ? 'N° société' : 'Registre du commerce') . ' : ' . h($r['rc']) . '</p>'
+      . '<p style="padding:12px;border-left:4px solid #3d63d8;background:#f3f6ff;white-space:pre-wrap">' . h($r['message']) . '</p>'
+      . '<p><a href="mailto:' . h($r['email']) . '">Répondre par e-mail</a> · <a href="https://wa.me/' . ($imp ? substr($r['phone'], 1) : '213' . substr($r['phone'], 1)) . '">Répondre sur WhatsApp</a> · <a href="https://atomdz.com">Ouvrir le panel</a></p></div>';
+    $ok = false;
+    foreach ($tos as $to) $ok = send_mail($to, 'Atom', ($imp ? '🌍 Importation ' : '🤝 Partenaire ') . $r['wilaya'] . ' — ' . $r['last_name'] . ' ' . $r['first_name'], $html) || $ok;
+    if (!$ok) fail('mail', 502);
+    send_mail($r['email'], $r['first_name'] . ' ' . $r['last_name'], $imp ? 'ATOM — demande d’importation reçue' : 'ATOM — demande de partenariat reçue',
+      '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111"><h2 style="margin:0 0 8px">Merci ' . h($r['first_name']) . ' 🤝</h2>'
+      . '<p>Nous avons bien reçu votre demande ' . ($imp ? 'd’importation des produits ATOM (' : 'pour devenir <b>partenaire officiel ATOM</b> (') . h($r['wilaya']) . ').</p>'
+      . '<p>Votre dossier va être étudié avec attention. Si votre profil est retenu, nous vous contacterons.</p><p>— L\'équipe ATOM · <a href="https://atomdz.com">atomdz.com</a></p></div>');
     out(['ok' => true]);
   }
   case 'panel_partners': {
