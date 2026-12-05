@@ -36,6 +36,7 @@ function sync(string $cid): bool {
     $n = q("UPDATE site_orders SET paid_at = UTC_TIMESTAMP(3), status = IF(status = 'new', 'confirmed', status), status_changed_at = UTC_TIMESTAMP(3),
             note = LEFT(CONCAT('✅ PAYÉ en ligne · ', COALESCE(note, '')), 250) WHERE id = ? AND paid_at IS NULL", [$o['id']])->rowCount();
     if ($n) { $o2 = one("SELECT * FROM site_orders WHERE id = ?", [$o['id']]); if ($o2 && $o2['email']) mail_paid($o2); }
+    if ($n) tg_order($o, '🇪🇺 COMMANDE EUROPE PAYÉE — à envoyer');
     if ($n) mail_atom("✅ Payée — {$o['order_no']} · {$o['total_da']} € · {$o['name']}", $o, '<p style="font-size:18px;color:#167a4e"><b>✅ Paiement reçu</b> — tu peux préparer le colis.</p>');
   }
   return true;

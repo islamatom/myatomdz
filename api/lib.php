@@ -148,3 +148,23 @@ function mail_new_order(array $o, string $title): void {
     . '<p><a href="https://atom-gestion.pages.dev" style="background:#111;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:bold">Ouvrir Atom Gestion</a></p></div></div>';
   foreach (alert_recipients() as $to) send_mail($to, 'Atom', $title . ' — ' . $o['order_no'], $html);
 }
+
+
+// ---------- Telegram : alerte 🔴 avec son sur le téléphone de l'équipe (même écran verrouillé) ----------
+function tg_send(string $text): void {
+  $tok = secret('telegram_token'); $chats = array_filter(array_map('trim', explode(',', secret('telegram_chats'))));
+  if (!$tok || !$chats) return;
+  foreach ($chats as $c) {
+    $ch = curl_init('https://api.telegram.org/bot' . $tok . '/sendMessage');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8,
+      CURLOPT_POSTFIELDS => ['chat_id' => $c, 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true']]);
+    curl_exec($ch); curl_close($ch);
+  }
+}
+function tg_order(array $o, string $title): void {
+  $eu = is_eu($o); $cur = $eu ? ' €' : ' DA';
+  $items = implode("\n", array_map(fn($i) => '• ' . (int)$i['qty'] . ' × ' . h($i['name']), json_decode((string)$o['items'], true) ?: []));
+  $place = preg_replace('/^🇪🇺\s*/u', '', (string)$o['wilaya']) . ($o['commune'] ? ' · ' . $o['commune'] : '');
+  tg_send("🔴🔴 <b>" . h($title) . "</b> 🔴🔴\n\n<b>" . h($o['order_no']) . "</b> · <b>" . number_format((int)$o['total_da'], 0, ',', ' ') . $cur . "</b>\n👤 " . h($o['name']) . "\n📞 " . h($o['phone'])
+    . "\n📍 " . h($place) . "\n\n" . $items . "\n\n👉 Ouvre Atom Gestion pour la traiter.");
+}

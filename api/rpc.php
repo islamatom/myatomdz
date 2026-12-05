@@ -83,6 +83,7 @@ switch ($fn) {
       'device' => in_array($b['p_device'] ?? null, ['box', 'other'], true) ? $b['p_device'] : null, 'renew' => empty($b['p_renew']) ? 0 : 1,
       'total_da' => $sub + $fee, 'currency' => 'DA']);
     mail_new_order($o, '🇩🇿 Nouvelle commande du site');
+    tg_order($o, '🇩🇿 NOUVELLE COMMANDE ALGÉRIE');
     out(['order_no' => $o['order_no'], 'total_da' => $o['total_da']]);
   }
 
@@ -206,7 +207,7 @@ switch ($fn) {
     admin($b['p_code'] ?? '');
     $k = (string)($b['p_name'] ?? ''); $v = trim((string)($b['p_val'] ?? ''));
     if (in_array($k, ['smtp_user', 'notify_email', 'brevo_sender'], true)) $v = trim(preg_replace('/^mailto:/i', '', $v));
-    if (!in_array($k, ['sumup_key', 'sumup_merchant', 'brevo_key', 'brevo_sender', 'notify_email', 'dhd_token', 'smtp_user', 'smtp_pass', 'mr_login', 'mr_password', 'mr_customer'], true) || strlen($v) > 600) fail('bad');
+    if (!in_array($k, ['sumup_key', 'sumup_merchant', 'brevo_key', 'brevo_sender', 'notify_email', 'dhd_token', 'smtp_user', 'smtp_pass', 'mr_login', 'mr_password', 'mr_customer', 'telegram_token'], true) || strlen($v) > 600) fail('bad');
     if ($v === '') q("DELETE FROM site_secrets WHERE k = ?", [$k]); else q("REPLACE INTO site_secrets (k, val) VALUES (?, ?)", [$k, $v]);
     // le code enseigne Mondial Relay sert aussi à la carte des Points Relais du site (pas secret)
     if ($k === 'mr_customer' && $v !== '') q("REPLACE INTO site_settings (k, val) VALUES ('mr_brand', ?)", [json_encode($v)]);
@@ -248,6 +249,21 @@ switch ($fn) {
       . '<p>Nous avons bien reçu votre demande ' . ($imp ? 'd’importation des produits ATOM (' : 'pour devenir <b>partenaire officiel ATOM</b> (') . h($r['wilaya']) . ').</p>'
       . '<p>Votre dossier va être étudié avec attention. Si votre profil est retenu, nous vous contacterons.</p><p>— L\'équipe ATOM · <a href="https://atomdz.com">atomdz.com</a></p></div>');
     out(['ok' => true]);
+  }
+  // relie les téléphones qui ont écrit /start au bot Telegram (Salima, Atom…)
+  case 'panel_tg_link': {
+    admin($b['p_code'] ?? '');
+    $tok = secret('telegram_token'); if (!$tok) fail('no token');
+    $ch = curl_init('https://api.telegram.org/bot' . $tok . '/getUpdates'); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
+    $u = json_decode((string)curl_exec($ch), true); curl_close($ch);
+    if (!($u['ok'] ?? false)) fail('bad token');
+    $chats = array_filter(array_map('trim', explode(',', secret('telegram_chats')))); $names = [];
+    foreach ($u['result'] ?? [] as $m) { $c = $m['message']['chat'] ?? null; if (!$c) continue; $chats[] = (string)$c['id']; $names[(string)$c['id']] = trim(($c['first_name'] ?? '') . ' ' . ($c['last_name'] ?? '')) ?: ($c['title'] ?? $c['id']); }
+    $chats = array_values(array_unique($chats));
+    q("REPLACE INTO site_secrets (k, val) VALUES ('telegram_chats', ?)", [implode(',', $chats)]);
+    $ok = []; foreach ($chats as $c) { $ok[] = $names[$c] ?? ('#' . substr($c, -4)); }
+    tg_send("✅ <b>Atom Gestion</b>\nCe téléphone recevra maintenant chaque nouvelle commande 🔴 avec un son.");
+    out(['linked' => $ok]);
   }
   case 'panel_partners': {
     admin($b['p_code'] ?? '');

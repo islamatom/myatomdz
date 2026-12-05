@@ -27,6 +27,7 @@ const F = [
   ['brevo_sender', 'Adresse d’envoi Brevo', 'Une adresse validée dans Brevo → Expéditeurs.'],
   ['notify_email', 'Ton e-mail (pour recevoir les commandes Europe)', ''],
   ['dhd_token', 'Token DHD', 'DHD → API → ton token.'],
+  ['telegram_token', 'Telegram : token du bot', 'Telegram → @BotFather → /newbot → copie le token (ressemble à 123456:ABC…).'],
   ['mr_customer', 'Mondial Relay : Customer ID (code enseigne)', 'Ex. CC12ABCD — dans ton espace Mondial Relay Connect → API.'],
   ['mr_login', 'Mondial Relay : Login API', 'Souvent une adresse du type …@business-api.mondialrelay.com'],
   ['mr_password', 'Mondial Relay : mot de passe API', 'Le mot de passe de l’API (pas celui de ton espace client si ils sont différents).'],
@@ -41,7 +42,9 @@ async function open_() {
   $('#box').hidden = false;
   $('#box').innerHTML = F.map(([k, l, h]) => `<div class="c"><label for="${k}">${l}<span class="st ${have.includes(k) ? 'y">✅ remplie' : 'n">⚪ vide'}</span></label>
     <input id="${k}" type="password" autocomplete="off" placeholder="${have.includes(k) ? 'Laisser vide = ne rien changer' : 'Colle ici'}">${h ? `<small>${h}</small>` : ''}</div>`).join('')
-    + '<button id="save">Enregistrer</button>';
+    + '<button id="save">Enregistrer</button>'
+    + '<div class="c" style="margin-top:18px"><label>📲 Téléphones qui reçoivent les commandes (Telegram)</label><small>1) Sur le téléphone de Salima : ouvre ton bot Telegram et appuie sur <b>Démarrer</b>. 2) Ici, appuie sur le bouton.</small><button id="tg" style="margin-top:10px">📲 Relier les téléphones</button><p id="tgr"></p></div>';
+  $('#tg').onclick = async () => { $('#tgr').textContent = '…'; try { const r = await rpc('panel_tg_link', { p_code: code }); $('#tgr').textContent = r && r.linked && r.linked.length ? '✅ Reliés : ' + r.linked.join(', ') : '⚠️ Personne n’a encore appuyé sur Démarrer dans le bot.'; } catch (e) { $('#tgr').textContent = '❌ Enregistre d’abord le token du bot, puis réessaie.'; } };
   $('#save').onclick = async () => {
     let n = 0;
     for (const [k] of F) { const v = $('#' + k).value.trim(); if (!v) continue; let ok = false; try { ok = await rpc('panel_set_secret', { p_code: code, p_name: k, p_val: v }); } catch (e) {} if (ok !== true) return msg('❌ Erreur sur ' + k); n++; }
