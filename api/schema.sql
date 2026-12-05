@@ -36,9 +36,10 @@ CREATE TABLE IF NOT EXISTS site_img (id CHAR(36) PRIMARY KEY, data MEDIUMTEXT NO
 CREATE TABLE IF NOT EXISTS site_secrets (k VARCHAR(40) PRIMARY KEY, val VARCHAR(600) NOT NULL) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS counters (name VARCHAR(30) PRIMARY KEY, val BIGINT NOT NULL) ENGINE=InnoDB;
 
--- v9.58 : demandes « Devenir partenaire ATOM »
+-- v9.58 : demandes « Devenir partenaire ATOM » (Algérie) et « Importation » (autres pays)
 CREATE TABLE IF NOT EXISTS partner_requests (
-  id CHAR(36) PRIMARY KEY, created_at DATETIME NOT NULL, wil_code CHAR(2) NOT NULL, wilaya VARCHAR(60) NOT NULL,
+  id CHAR(36) PRIMARY KEY, created_at DATETIME NOT NULL, type VARCHAR(10) NOT NULL DEFAULT 'dz', company VARCHAR(80) NOT NULL DEFAULT '',
+  wil_code CHAR(2) NOT NULL, wilaya VARCHAR(60) NOT NULL,
   first_name VARCHAR(60) NOT NULL, last_name VARCHAR(60) NOT NULL, email VARCHAR(120) NOT NULL, phone VARCHAR(20) NOT NULL,
   rc VARCHAR(40) NOT NULL, message VARCHAR(1500) NOT NULL, status VARCHAR(12) NOT NULL DEFAULT 'new',
   KEY k_created (created_at), KEY k_phone (phone, created_at)
