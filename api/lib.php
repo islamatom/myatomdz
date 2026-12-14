@@ -134,21 +134,50 @@ function mail_paid(array $o): bool {
 
 // alerte « nouvelle commande » pour Atom : sur l'adresse pro (info@…) ET sur son e-mail perso
 function alert_recipients(): array { return array_values(array_unique(array_filter([secret('smtp_user'), secret('notify_email')], fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL)))); }
-function mail_new_order(array $o, string $title): void {
-  $eu = is_eu($o); $cur = $eu ? ' €' : ' DA';
-  $items = implode('', array_map(fn($i) => '<li>' . (int)$i['qty'] . ' × ' . h($i['name']) . ' — ' . number_format((int)$i['price'], 0, ',', ' ') . $cur . '</li>', json_decode((string)$o['items'], true) ?: []));
-  $html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111;max-width:560px;margin:auto">'
-    . '<div style="background:' . ($eu ? '#2c4fbf' : '#0b8a5a') . ';color:#fff;padding:16px 20px;border-radius:14px 14px 0 0"><b style="font-size:19px">' . h($title) . '</b></div>'
-    . '<div style="border:1px solid #e5e7eb;border-top:0;padding:18px 20px;border-radius:0 0 14px 14px">'
-    . '<h2 style="margin:0 0 6px">' . h($o['order_no']) . ' · ' . number_format((int)$o['total_da'], 0, ',', ' ') . $cur . '</h2>'
-    . '<p style="margin:0 0 4px"><b>' . h($o['name']) . '</b> · <a href="tel:' . h($o['phone']) . '">' . h($o['phone']) . '</a></p>'
-    . '<p style="margin:0 0 4px">📍 ' . h(preg_replace('/^🇪🇺\s*/u', '', (string)$o['wilaya'])) . ($o['commune'] ? ' · ' . h($o['commune']) : '') . ($o['address'] ? ' · ' . h($o['address']) : '') . '</p>'
-    . (!empty($o['relay_txt']) ? '<p style="margin:0 0 4px">📦 Point Relais : ' . h($o['relay_txt']) . '</p>' : '')
-    . '<ul>' . $items . '</ul>' . ($o['note'] ? '<p style="color:#666">📝 ' . h($o['note']) . '</p>' : '')
-    . '<p><a href="https://atom-gestion.pages.dev" style="background:#111;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:bold">Ouvrir Atom Gestion</a></p></div></div>';
-  foreach (alert_recipients() as $to) send_mail($to, 'Atom', $title . ' — ' . $o['order_no'], $html);
+// ---------- e-mail de commande pour Atom (et l'équipe) : photos des produits + tous les détails ----------
+function order_mail_html(array $o, string $title, string $extra = ''): string {
+  $eu = is_eu($o); $cur = $eu ? ' €' : ' DA'; $n = fn($v) => number_format((int)$v, 0, ',', ' ') . $cur;
+  $lines = json_decode((string)$o['items'], true) ?: []; $sub = 0;
+  $rows = '';
+  foreach ($lines as $i) {
+    $k = (string)($i['key'] ?? ''); $img = str_starts_with($k, 'promax') ? 'promax' : $k;
+    $q = (int)$i['qty']; $pu = (int)$i['price']; $sub += $q * $pu;
+    $rows .= '<tr><td style="padding:10px 0;border-bottom:1px solid #eee;width:84px"><img src="https://atomdz.com/img/mail/' . h($img) . '.jpg" width="72" height="72" alt="" style="display:block;border-radius:10px;border:1px solid #eee;object-fit:cover"></td>'
+      . '<td style="padding:10px 8px;border-bottom:1px solid #eee"><b style="font-size:15px">' . h($i['name']) . '</b><br><span style="color:#666;font-size:13px">' . $q . ' × ' . $n($pu) . '</span></td>'
+      . '<td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;white-space:nowrap"><b>' . $n($q * $pu) . '</b></td></tr>';
+  }
+  $fee = (int)($o['ship_fee'] ?? 0);
+  $ship = $eu ? 'Mondial Relay — Point Relais' : (($o['ship_type'] ?? '') === 'office' ? 'Bureau / Stop Desk' : (($o['ship_type'] ?? '') === 'home' ? 'À domicile' : ''));
+  $phone = (string)$o['phone']; $wa = $eu ? preg_replace('/\D/', '', $phone) : '213' . substr(preg_replace('/\D/', '', $phone), 1);
+  $place = preg_replace('/^🇪🇺\s*/u', '', (string)$o['wilaya']);
+  $when = $o['created_at'] ?? ''; try { $when = (new DateTime((string)$when . ' UTC'))->setTimezone(new DateTimeZone($eu ? 'Europe/Brussels' : 'Africa/Algiers'))->format('d/m/Y à H:i'); } catch (Throwable $e) {}
+  $row = fn($l, $v) => $v === '' || $v === null ? '' : '<tr><td style="padding:5px 0;color:#666;width:130px;vertical-align:top">' . $l . '</td><td style="padding:5px 0"><b>' . $v . '</b></td></tr>';
+  $paid = $eu ? (!empty($o['paid_at']) ? '<span style="background:#e7f8ee;color:#167a4e;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:bold">💳 Payée en ligne</span>' : '<span style="background:#fff4e0;color:#a35b00;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:bold">⏳ Paiement pas encore fini</span>') : '<span style="background:#eef3ff;color:#2c4fbf;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:bold">💵 Paiement à la livraison</span>';
+  $btn = fn($href, $txt, $bg) => '<a href="' . h($href) . '" style="display:inline-block;margin:4px 6px 4px 0;background:' . $bg . ';color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px">' . $txt . '</a>';
+  return '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111;max-width:600px;margin:auto">'
+    . '<div style="background:' . ($eu ? '#2c4fbf' : '#0b8a5a') . ';color:#fff;padding:18px 20px;border-radius:14px 14px 0 0"><b style="font-size:20px">' . h($title) . '</b><br><span style="opacity:.9">' . h($o['order_no']) . ' · ' . h($when) . '</span></div>'
+    . '<div style="border:1px solid #e5e7eb;border-top:0;padding:18px 20px;border-radius:0 0 14px 14px">' . $extra
+    . '<p style="margin:0 0 12px">' . $paid . '</p>'
+    . '<h3 style="margin:14px 0 4px;font-size:16px">🛒 Produits</h3><table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">' . $rows . '</table>'
+    . '<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:8px">'
+    . '<tr><td style="padding:4px 0;color:#666">Sous-total</td><td style="text-align:right">' . $n($sub) . '</td></tr>'
+    . ($ship ? '<tr><td style="padding:4px 0;color:#666">Livraison (' . h($ship) . ')</td><td style="text-align:right">' . ($fee ? $n($fee) : 'Gratuite') . '</td></tr>' : '<tr><td style="padding:4px 0;color:#666">Livraison</td><td style="text-align:right">Pas de colis (abonnement)</td></tr>')
+    . '<tr><td style="padding:8px 0;font-size:18px"><b>Total</b></td><td style="text-align:right;font-size:20px"><b>' . $n($o['total_da']) . '</b>' . ($eu ? ' <span style="color:#666;font-size:12px">TVA comprise</span>' : '') . '</td></tr></table>'
+    . '<h3 style="margin:16px 0 4px;font-size:16px">👤 Client</h3><table cellspacing="0" cellpadding="0">'
+    . $row('Nom', h($o['name'])) . $row('Téléphone', h($phone)) . $row('2e téléphone', h((string)($o['phone2'] ?? ''))) . $row('E-mail', h((string)($o['email'] ?? '')))
+    . '</table>'
+    . '<h3 style="margin:16px 0 4px;font-size:16px">📍 Livraison</h3><table cellspacing="0" cellpadding="0">'
+    . $row($eu ? 'Pays' : 'Wilaya', h($place)) . $row($eu ? 'Ville' : 'Commune', h((string)($o['commune'] ?? ''))) . $row('Adresse', h((string)($o['address'] ?? '')))
+    . $row('Point Relais', h((string)($o['relay_txt'] ?? ''))) . $row('Appareil', h((string)($o['device'] ?? ''))) . $row('Renouvellement', !empty($o['renew']) ? 'Oui' : '')
+    . $row('Note', h((string)($o['note'] ?? '')))
+    . '</table>'
+    . '<div style="margin-top:16px">' . $btn('tel:' . $phone, '📞 Appeler', '#111') . $btn('https://wa.me/' . $wa, '💬 WhatsApp', '#1fa855') . $btn('https://atom-gestion.pages.dev', '📋 Atom Gestion', '#2c4fbf') . '</div>'
+    . '</div></div>';
 }
-
+function mail_new_order(array $o, string $title): void {
+  $html = order_mail_html($o, $title);
+  foreach (alert_recipients() as $to) send_mail($to, 'Atom', $title . ' — ' . $o['order_no'] . ' · ' . $o['name'], $html);
+}
 
 // ---------- Telegram : alerte 🔴 avec son sur le téléphone de l'équipe (même écran verrouillé) ----------
 function tg_send(string $text): void {
