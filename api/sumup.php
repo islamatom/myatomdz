@@ -19,7 +19,7 @@ function esc($s): string { return htmlspecialchars((string)($s ?? ''), ENT_QUOTE
 function mail_atom(string $subject, array $o, string $extra = ''): void {
   $o2 = one("SELECT * FROM site_orders WHERE id = ?", [$o['id']]) ?: $o;   // état à jour (payée ou pas)
   $html = order_mail_html($o2, '🇪🇺 Commande Europe', $extra);
-  foreach (alert_recipients() as $to) send_mail($to, 'Atom', $subject, $html);
+  foreach (order_recipients() as $to) send_mail($to, 'Atom', $subject, $html);
 }
 // demande à SumUp l'état réel du paiement ; marque la commande payée si c'est le cas
 function sync(string $cid): bool {

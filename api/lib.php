@@ -134,6 +134,8 @@ function mail_paid(array $o): bool {
 
 // alerte « nouvelle commande » pour Atom : sur l'adresse pro (info@…) ET sur son e-mail perso
 function alert_recipients(): array { return array_values(array_unique(array_filter([secret('smtp_user'), secret('notify_email')], fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL)))); }
+// e-mails de commandes : le patron + l'équipe (Salima…)
+function order_recipients(): array { return array_values(array_unique(array_merge(alert_recipients(), array_filter(array_map('trim', explode(',', preg_replace('/mailto:/i', '', secret('team_emails')))), fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))))); }
 // ---------- e-mail de commande pour Atom (et l'équipe) : photos des produits + tous les détails ----------
 function order_mail_html(array $o, string $title, string $extra = ''): string {
   $eu = is_eu($o); $cur = $eu ? ' €' : ' DA'; $n = fn($v) => number_format((int)$v, 0, ',', ' ') . $cur;
@@ -176,7 +178,7 @@ function order_mail_html(array $o, string $title, string $extra = ''): string {
 }
 function mail_new_order(array $o, string $title): void {
   $html = order_mail_html($o, $title);
-  foreach (alert_recipients() as $to) send_mail($to, 'Atom', $title . ' — ' . $o['order_no'] . ' · ' . $o['name'], $html);
+  foreach (order_recipients() as $to) send_mail($to, 'Atom', $title . ' — ' . $o['order_no'] . ' · ' . $o['name'], $html);
 }
 
 // ---------- Telegram : alerte 🔴 avec son sur le téléphone de l'équipe (même écran verrouillé) ----------
