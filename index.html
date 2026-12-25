@@ -533,6 +533,21 @@ html[data-theme="light"] .pn-chip{border-color:#0b13241f;background:#fff}
 .pn-empty{text-align:center;color:var(--muted);padding:40px 10px;font-weight:700}
 .pn-card{padding:14px;border-radius:18px;background:var(--card);border:1px solid #ffffff12;border-inline-start:4px solid var(--c,#94a3b8)}
 .pn-card.is-new{animation:pnNew 1.6s ease-out}
+.pn-newbtn{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,#e11d48,#ff3b30);color:#fff;text-align:start;font:inherit;cursor:pointer;animation:pnPulse 1.4s ease-in-out infinite}
+.pn-newbtn.eu{background:linear-gradient(135deg,#be123c,#e11d48 60%,#2c4fbf)}.pn-newbtn:active{transform:scale(.98)}
+.pn-newbtn span{display:flex;flex-direction:column;flex:1;min-width:0}.pn-newbtn b{font-size:17px}.pn-newbtn small{opacity:.92;font-size:14px;margin-top:3px}.pn-newbtn em{font-style:normal;font-size:13px;margin-top:6px}.pn-newbtn strong{font-size:30px}
+.pn-newdot{width:14px;height:14px;border-radius:50%;background:#fff;flex-shrink:0;animation:pnBlink 1s steps(2) infinite}
+@keyframes pnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}50%{box-shadow:0 0 0 10px rgba(255,59,48,0)}}@keyframes pnBlink{50%{opacity:.25}}
+.pn-open{animation:pnOpen .35s ease}@keyframes pnOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pn-warn{margin:8px 0;padding:10px 12px;border-radius:12px;background:#f59e0b1f;color:#f59e0b;font-size:14px;line-height:1.4}
+.pn-ask{display:flex;flex-direction:column;gap:8px;margin:8px 0;padding:12px;border-radius:14px;background:#16a34a14;border:2px solid #16a34a;animation:pnOpen .3s ease}
+.pn-ask b{font-size:15px}.pn-ask button{padding:13px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0d;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.pn-ask button.ok{background:#16a34a;border-color:#16a34a;color:#fff;font-size:16px}.pn-ask button.no{color:#ef4444}.pn-ask div{display:flex;gap:8px}.pn-ask div button{flex:1}
+html[data-theme="light"] .pn-ask button{border-color:#0b132422;background:#0b13240a}
+.pn-ph{display:flex;flex-direction:column;gap:8px;margin:10px 0}.pn-ph-it{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:#7f7f7f14}
+.pn-ph-it img{width:60px;height:60px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#eef3f8}.pn-ph-it span{display:flex;flex-direction:column;flex:1;min-width:0}
+.pn-ph-it b{font-size:15px}.pn-ph-it small{opacity:.7;font-size:13px}.pn-ph-it em{font-style:normal;font-weight:800;margin-top:2px}
+.pn-cash{margin:6px 0 0;font-size:14px;color:#16a34a}.pn-cash b{font-size:16px}
 @keyframes pnNew{0%{box-shadow:0 0 0 0 #00c8dcaa}100%{box-shadow:0 0 0 14px #00c8dc00}}
 .pn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pn-no{font:800 14px 'Plus Jakarta Sans',sans-serif}
@@ -1255,7 +1270,7 @@ html[data-theme="light"] .ce input,html[data-theme="light"] .ce textarea,html[da
     <a class="brand" href="#top"><img loading="lazy" decoding="async" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iOCIgeTE9IjYiIHgyPSI1NyIgeTI9IjU5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIzM2Q2OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMWQzNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im9yYml0IiB4MT0iMTMiIHkxPSIxMyIgeDI9IjUyIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNzVlMmI2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2JhMGZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTkiIGZpbGw9InVybCgjYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjIyIiByeT0iOS41IiBzdHJva2U9InVybCgjb3JiaXQpIiBzdHJva2Utd2lkdGg9IjMuMiIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgMzIgMzIpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiIHRyYW5zZm9ybT0icm90YXRlKDEyMCAzMiAzMikiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI1MSIgY3k9IjIxIiByPSIzLjQiIGZpbGw9IiNmZmJiNjgiLz4KPC9zdmc+Cg==" alt="" style="width:30px;height:30px"><div>ATOM</div></a>
     <span class="num">📱 0697 60 58 94 · 0699 08 08 07</span>
     <a class="dev-sign" href="https://instagram.com/islem_atom" target="_blank" rel="noopener">Développé par <b>Islamatom</b> · 📸 @islem_atom</a>
-    <span>© 2026 ATOM <span class="v-tag">v9.60</span></span>
+    <span>© 2026 ATOM <span class="v-tag">v9.61</span></span>
     <nav class="foot-links" id="footLinks"></nav>
   </div>
 </footer>
@@ -2025,20 +2040,29 @@ async function pnRender(){
   document.getElementById('pnExport').textContent = pt('export');
   document.getElementById('pnChips').innerHTML = `<button type="button" class="pn-chip pn-chip-eu" data-pnf="eu" aria-pressed="${pnFilter === 'eu'}" style="--c:#2c4fbf"><i></i>🇪🇺 Europe <em class="${euTodo ? 'hot' : ''}">${euTodo || eu.filter(pnPaid).length}</em></button>` + [{ key:'all', [lang]: pt('all'), dot:'#94a3b8' }, ...PN_ST].map(s => `<button type="button" class="pn-chip" data-pnf="${s.key}" aria-pressed="${pnFilter === s.key}" style="--c:${s.dot}"><i></i>${s[lang]} <em>${s.key === 'all' ? dz.length : dz.filter(o => o.status === s.key).length}</em></button>`).join('')
 ;
+  if (!pnSeen) { pnSeen = new Set(all.filter(o => o.status !== 'new').map(o => o.id)); pnSeenSave(); }   // 1re fois : seules les « nouvelles » restent en rouge
+  const FR = lang === 'fr';
   document.getElementById('pnList').innerHTML = shown.length ? shown.map(o => {
     const s = pnSt(o.status);
-    return `<article class="pn-card${o.fresh && !pnKnown.has(o.id) ? ' is-new' : ''}" style="--c:${s.dot}">
+    if (pnUnseen(o)) return `<button type="button" class="pn-newbtn${pnEU(o) ? ' eu' : ''}" data-pnseen="${o.id}"><i class="pn-newdot"></i><span><b>🔴 ${FR ? 'NOUVELLE COMMANDE' : 'طلبية جديدة'}${pnEU(o) ? ' 🇪🇺' : ''}</b><small>#${pnEsc(o.no)} · ${pnWhen(o.date)} · <span class="num">${pnMoney(o, o.total)}</span></small><em>👆 ${FR ? 'Appuie pour voir la commande' : 'اضغط باش تشوف الطلبية'}</em></span><strong>›</strong></button>`;
+    return `<article class="pn-card pn-open${o.fresh && !pnKnown.has(o.id) ? ' is-new' : ''}" style="--c:${s.dot}">
       <div class="pn-row"><span class="pn-no">#${pnEsc(o.no)}</span><span class="pn-date">${pnWhen(o.date)}</span>${o.renew || /^🔄/.test(o.note || '') ? `<span class="pn-rn">🔄 ${t('renew')}</span>` : ''}${pnEU(o) ? (pnPaid(o) ? '<span class="pn-paid">💳 Payée</span>' : '<span class="pn-unpaid">⏳ Paiement pas fini</span>') : ''}<span class="pn-badge" style="--bg:${s.bg};--fg:${s.fg}">${s[lang]}</span></div>
       <div class="pn-name">${pnEsc(o.name)}</div>
       <div class="pn-phone">${pnEsc(String(o.phone).replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4'))}</div>
-      <div class="pn-acts"><a class="pn-call" href="tel:${pnEsc(o.phone)}">${pt('call')}</a><a class="pn-wa" href="${pnWa(o)}" target="_blank" rel="noopener">${pt('wa')}</a><button type="button" class="pn-copy" data-pncopy="${pnEsc(o.phone)}">${pt('copy')}</button></div>
+      <div class="pn-acts"><a class="pn-call" data-pncall="${o.id}" href="tel:${pnEsc(o.phone)}">${pt('call')}</a><a class="pn-wa" data-pncall="${o.id}" href="${pnWa(o)}" target="_blank" rel="noopener">${pt('wa')}</a><button type="button" class="pn-copy" data-pncopy="${pnEsc(o.phone)}">${pt('copy')}</button></div>
+      ${pnNeedConfirm(o) ? (pnCalled.has(o.id) ? `<div class="pn-ask"><b>📞 ${FR ? 'Le client a répondu ? Qu’est-ce qu’il a dit ?' : 'الزبون جاوب؟ واش قال؟'}</b>
+        <button type="button" class="ok" data-pns="confirmed" data-id="${o.id}">✅ ${FR ? 'Il confirme la commande' : 'أكّد الطلبية'}</button>
+        <div><button type="button" data-pns="noanswer" data-id="${o.id}">📵 ${FR ? 'Pas de réponse' : 'ما جاوبش'}</button><button type="button" data-pns="postponed" data-id="${o.id}">⏸ ${FR ? 'Rappeler plus tard' : 'نعاود نعيطلو'}</button></div>
+        <button type="button" class="no" data-pns="cancelled" data-id="${o.id}">❌ ${FR ? 'Il annule la commande' : 'لغى الطلبية'}</button></div>`
+        : `<p class="pn-warn">⚠️ <b>${FR ? 'Pas encore confirmée' : 'مازال ما تأكدتش'}</b> — ${FR ? 'appelle le client, puis dis ce qu’il a répondu.' : 'عيّط للزبون ومن بعد قول واش جاوب.'}</p>`) : ''}
       ${o.wilaya === '—' ? '' : `<p class="pn-where">📍 ${pnEsc(o.wilaya)}${o.commune ? ' · ' + pnEsc(o.commune) : ''}${o.address ? ' · ' + pnEsc(o.address) : ''}</p>`}
       ${o.phone2 ? `<p class="pn-where">📱 2ᵉ : <span class="num">${pnEsc(o.phone2)}</span></p>` : ''}
       ${o.ship ? `<p class="pn-where">${o.ship === 'office' ? '🏢 ' + t('ship_office') : '🏠 ' + t('ship_home')} · <span class="num">${pnMoney(o, o.fee || 0)}</span></p>` : ''}
       ${o.device ? `<p class="pn-where">📡 ${o.device === 'box' ? t('dev_box') : t('dev_other')}</p>` : ''}
-      <p class="pn-items">${o.items.map(x => `<b>${x.qty} ×</b> ${pnEsc(x.name)}`).join(' · ')}</p>
+      <div class="pn-ph">${o.items.map(x => `<div class="pn-ph-it"><img src="img/mail/${/^promax/.test(x.key || '') ? 'promax' : pnEsc(x.key || '')}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${pnEsc(x.name)}</b><small>${x.qty} × <span class="num">${pnMoney(o, x.price || 0)}</span></small><em class="num">${pnMoney(o, (x.price || 0) * (x.qty || 1))}</em></span></div>`).join('')}</div>
       ${o.note ? `<p class="pn-note">📝 ${pnEsc(o.note)}</p>` : ''}
       <div class="pn-total"><span>${pt('total')}</span><b class="num">${pnMoney(o, o.total)}</b></div>
+      ${!pnEU(o) && o.ship ? `<p class="pn-cash">💰 ${FR ? 'À encaisser' : 'للتحصيل'} : <span class="num">${pnMoney(o, o.total - (o.fee || 0))}</span> + <span class="num">${pnMoney(o, o.fee || 0)}</span> ${FR ? 'livraison' : 'توصيل'} = <b class="num">${pnMoney(o, o.total)}</b></p>` : ''}
       <button type="button" class="pn-fee" data-pnfee="${o.id}">🚚 ${lang === 'fr' ? 'Frais de livraison' : 'سعر التوصيل'} : <b class="num">${pnMoney(o, o.fee || 0)}</b> — ${lang === 'fr' ? 'modifier' : 'بدّل'} ✏️</button>
       <div class="pn-st">${PN_ST.map(x => `<button type="button" data-pns="${x.key}" data-id="${o.id}" aria-pressed="${o.status === x.key}" style="--bg:${x.bg};--fg:${x.fg};--dot:${x.dot}">${x[lang]}</button>`).join('')}</div>
       <div class="pn-foot"><span>${o.changed ? pt('by') + ' · ' + pnWhen(o.changed) : ''}</span><button type="button" class="pn-del${pnSure === o.id ? ' sure' : ''}" data-pndel="${o.id}">${pnSure === o.id ? pt('sure') : pt('del')}</button></div>
@@ -2051,6 +2075,13 @@ async function pnRender(){
     try { if ('Notification' in window && Notification.permission === 'granted') new Notification('🇪🇺 Commande Europe payée', { body: `${o.no} · ${o.name} · ${pnMoney(o, o.total)}`, tag: 'atom-eu-paid' }); } catch (e) {} }
   all.forEach(o => { pnKnown.add(o.id); if (pnEU(o) && pnPaid(o)) pnPaidSeen.add(o.id); });
 }
+// 🔴 commandes pas encore vues sur ce téléphone + appel en cours (le client a dit quoi ?)
+const PN_SEEN_KEY = 'atom-site-seen';
+let pnSeen = (() => { try { const v = localStorage.getItem(PN_SEEN_KEY); return v ? new Set(JSON.parse(v)) : null; } catch (e) { return null; } })();
+const pnCalled = new Set();
+function pnSeenSave(){ try { localStorage.setItem(PN_SEEN_KEY, JSON.stringify([...pnSeen].slice(-800))); } catch (e) {} }
+function pnUnseen(o){ return !!pnSeen && !pnSeen.has(o.id); }
+function pnNeedConfirm(o){ return !pnEU(o) && ['new', 'noanswer', 'postponed'].includes(o.status); }
 function pnToast(msg){ const t = document.getElementById('pnToast'); t.textContent = msg; t.hidden = false; clearTimeout(pnToast.t); pnToast.t = setTimeout(() => t.hidden = true, 2600); try { const a = new (window.AudioContext || window.webkitAudioContext)(); const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .18); } catch (e) {} }
 function pnPaintTop(){ document.getElementById('pnTheme').textContent = document.documentElement.dataset.theme === 'light' ? '🌙' : '☀️'; document.getElementById('pnLang').textContent = lang === 'ar' ? 'FR' : 'ع'; }
 function openPanel(c){ PanelStore.setPin(c); pnKnown = new Set(); pnPaidSeen = new Set(); try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} const pnEl = document.getElementById('pn'); pnEl.dataset.role = 'admin'; if (LIVE) PanelStore.call('panel_whoami', {}).then(r => { pnEl.dataset.role = r === 'staff' ? 'staff' : 'admin'; }).catch(() => {}); document.getElementById('pn').hidden = false; document.body.classList.add('pn-open'); pnPaintTop(); pnRender(); clearInterval(pnTimer); pnTimer = setInterval(pnRender, LIVE ? 20000 : 4000); }
@@ -2063,6 +2094,7 @@ function pnExport(){
   });
 }
 document.getElementById('pn').addEventListener('click', async e => {
+  const ca = e.target.closest('[data-pncall]'); if (ca) { pnCalled.add(ca.dataset.pncall); setTimeout(pnRender, 300); return; }
   const b = e.target.closest('button'); if (!b) { pnSure = ''; return; }
   if (b.id === 'pnExit') return closePanel();
   if (b.id === 'pnTheme') { setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); return pnPaintTop(); }
@@ -2070,7 +2102,8 @@ document.getElementById('pn').addEventListener('click', async e => {
   if (b.id === 'pnExport') return pnExport();
   if (b.dataset.pnp) { pnPeriod = +b.dataset.pnp; return pnRender(); }
   if (b.dataset.pnf) { pnFilter = b.dataset.pnf; return pnRender(); }
-  if (b.dataset.pns) { await PanelStore.setStatus(b.dataset.id, b.dataset.pns); return pnRender(); }
+  if (b.dataset.pnseen) { pnSeen.add(b.dataset.pnseen); pnSeenSave(); return pnRender(); }
+  if (b.dataset.pns) { pnCalled.delete(b.dataset.id); await PanelStore.setStatus(b.dataset.id, b.dataset.pns); return pnRender(); }
   if (b.dataset.pncopy) { try { await navigator.clipboard.writeText(b.dataset.pncopy); } catch (err) {} b.textContent = pt('copied'); return; }
   if (b.dataset.pndel) { if (pnSure === b.dataset.pndel) { pnSure = ''; await PanelStore.remove(b.dataset.pndel); } else pnSure = b.dataset.pndel; return pnRender(); }
 });
