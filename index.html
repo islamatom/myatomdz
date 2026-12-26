@@ -542,6 +542,24 @@ html[data-theme="light"] .pn-chip{border-color:#0b13241f;background:#fff}
 .pn-lines>div{display:flex;align-items:center;gap:10px}.pn-lines img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex-shrink:0}.pn-lines span{flex:1;min-width:0}
 .pn-shipl{padding-top:7px;border-top:1px dashed #7f7f7f40;opacity:.85}.pn-sum{padding-top:7px;border-top:1px solid #7f7f7f40}.pn-sum b{font-size:18px;color:#16a34a}
 .pn-more{margin-top:8px}.pn-more summary{cursor:pointer;font-size:13px;opacity:.75;padding:6px 0;list-style:none}.pn-more summary::-webkit-details-marker{display:none}
+.pn-stbar{display:flex;gap:8px;margin-top:10px}
+.pn-stbtn{flex:1;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--fg);background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:start}
+.pn-stbtn span{font-size:12px;opacity:.7}.pn-stbtn b{flex:1;color:var(--fg);font-size:15px}.pn-stbtn i{font-style:normal;color:var(--fg);font-size:16px}
+.pn-feebtn{padding:12px;border-radius:14px;border:1px solid #7f7f7f40;background:#7f7f7f10;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pn-sheet{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.pn-sheet.on{opacity:1;pointer-events:auto}
+.pn-sheet-box{width:100%;max-width:520px;background:var(--card,#101a33);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.pn-sheet.on .pn-sheet-box{transform:none}
+.pn-sheet-grip{display:block;width:44px;height:5px;border-radius:9px;background:#7f7f7f66;margin:0 auto 10px}
+.pn-sheet-box h3{margin:0 0 12px;font-size:17px;text-align:center}
+.pn-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pn-sheet-grid button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:16px;border:2px solid transparent;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.pn-sheet-grid button em{font-style:normal;font-size:26px}.pn-sheet-grid button b{font-size:14px}
+.pn-sheet-grid button.on{border-color:var(--fg);box-shadow:0 0 0 3px var(--bg)}
+.pn-sheet-grid button small{position:absolute;top:8px;inset-inline-end:10px;font-size:14px;font-weight:900}
+.pn-sheet-grid button:active{transform:scale(.96)}
+.pn-sheet-x{width:100%;margin-top:12px;padding:13px;border-radius:14px;border:1px solid #7f7f7f40;background:none;color:inherit;font:inherit;font-weight:700}
+html[data-theme="light"] .pn-sheet-box{background:#fff}
 .pn-mini{display:flex;align-items:center;gap:10px;padding:12px 14px}.pn-mini-in{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}.pn-mini-in b{margin-inline-start:auto;font-size:15px}
 .pn-seebtn{flex-shrink:0;padding:9px 14px;border:0;border-radius:999px;background:#ef4444;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;animation:pnPulse 1.4s ease-in-out infinite}.pn-seebtn:active{transform:scale(.95)}
 .pn-newbtn{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,#e11d48,#ff3b30);color:#fff;text-align:start;font:inherit;cursor:pointer;animation:pnPulse 1.4s ease-in-out infinite}
@@ -2084,10 +2102,8 @@ async function pnRender(){
         <div><button type="button" data-pns="noanswer" data-id="${o.id}">📵 ${FR ? 'Pas de réponse' : 'ما جاوبش'}</button><button type="button" data-pns="postponed" data-id="${o.id}">⏸ ${FR ? 'Rappeler plus tard' : 'نعاود نعيطلو'}</button></div>
         <button type="button" class="no" data-pns="cancelled" data-id="${o.id}">❌ ${FR ? 'Il annule la commande' : 'لغى الطلبية'}</button></div>`
         : `<p class="pn-warn">⚠️ <b>${FR ? 'Pas encore confirmée' : 'مازال ما تأكدتش'}</b> — ${FR ? 'appelle le client, puis dis ce qu’il a répondu.' : 'عيّط للزبون ومن بعد قول واش جاوب.'}</p>`) : ''}
-      <details class="pn-more"><summary>${FR ? '⚙️ Changer le statut / les frais' : '⚙️ بدّل الحالة / سعر التوصيل'}</summary>
-        <div class="pn-st">${PN_ST.map(x => `<button type="button" data-pns="${x.key}" data-id="${o.id}" aria-pressed="${o.status === x.key}" style="--bg:${x.bg};--fg:${x.fg};--dot:${x.dot}">${x[lang]}</button>`).join('')}</div>
-        <button type="button" class="pn-fee" data-pnfee="${o.id}">🚚 ${FR ? 'Frais de livraison' : 'سعر التوصيل'} : <b class="num">${pnMoney(o, o.fee || 0)}</b> — ${FR ? 'modifier' : 'بدّل'} ✏️</button>
-      </details>
+      <div class="pn-stbar"><button type="button" class="pn-stbtn" data-pnstopen="${o.id}" data-cur="${o.status}" style="--fg:${s.fg};--bg:${s.bg}"><span>${FR ? 'Statut' : 'الحالة'}</span><b>${PN_ICO[o.status] || '•'} ${s[lang]}</b><i>▾</i></button>
+        ${!pnEU(o) ? `<button type="button" class="pn-feebtn" data-pnfee="${o.id}" title="${FR ? 'Frais de livraison' : 'سعر التوصيل'}">🚚 <span class="num">${pnMoney(o, o.fee || 0)}</span> ✏️</button>` : ''}</div>
       <div class="pn-foot"><span>${o.changed ? pt('by') + ' · ' + pnWhen(o.changed) : ''}</span><button type="button" class="pn-del${pnSure === o.id ? ' sure' : ''}" data-pndel="${o.id}">${pnSure === o.id ? pt('sure') : pt('del')}</button></div>
     </article>`; }).join('') : `<p class="pn-empty">${pt('none')}</p>`;
   const fresh = all.filter(o => !pnKnown.has(o.id) && !pnEU(o));
@@ -2099,6 +2115,18 @@ async function pnRender(){
   all.forEach(o => { pnKnown.add(o.id); if (pnEU(o) && pnPaid(o)) pnPaidSeen.add(o.id); });
 }
 // 🔴 commandes pas encore vues sur ce téléphone + appel en cours (le client a dit quoi ?)
+const PN_ICO = { new:'🆕', confirmed:'✅', postponed:'⏸', noanswer:'📵', cancelled:'❌', delivered:'📦' };
+function pnStSheet(id){
+  let w = document.getElementById('pnStSheet');
+  if (!w) { w = document.createElement('div'); w.id = 'pnStSheet'; w.className = 'pn-sheet'; document.body.appendChild(w); w.addEventListener('click', async e => {
+    if (e.target === w || e.target.closest('[data-pnstx]')) { w.classList.remove('on'); return; }
+    const b = e.target.closest('[data-pnsset]'); if (!b) return;
+    w.classList.remove('on'); pnCalled.delete(b.dataset.id); await PanelStore.setStatus(b.dataset.id, b.dataset.pnsset); pnRender(); }); }
+  const card = document.querySelector(`[data-pnstopen="${id}"]`); const cur = card ? card.dataset.cur : '';
+  const FR = lang === 'fr';
+  w.innerHTML = `<div class="pn-sheet-box"><i class="pn-sheet-grip"></i><h3>${FR ? 'Changer le statut' : 'بدّل حالة الطلبية'}</h3><div class="pn-sheet-grid">${PN_ST.map(x => `<button type="button" data-pnsset="${x.key}" data-id="${id}" class="${cur === x.key ? 'on' : ''}" style="--fg:${x.fg};--bg:${x.bg}"><em>${PN_ICO[x.key] || '•'}</em><b>${x[lang]}</b>${cur === x.key ? '<small>✓</small>' : ''}</button>`).join('')}</div><button type="button" class="pn-sheet-x" data-pnstx>${FR ? 'Fermer' : 'غلق'}</button></div>`;
+  requestAnimationFrame(() => w.classList.add('on'));
+}
 const PN_SEEN_KEY = 'atom-site-seen';
 let pnSeen = (() => { try { const v = localStorage.getItem(PN_SEEN_KEY); return v ? new Set(JSON.parse(v)) : null; } catch (e) { return null; } })();
 const pnCalled = new Set();
@@ -2125,6 +2153,7 @@ document.getElementById('pn').addEventListener('click', async e => {
   if (b.id === 'pnExport') return pnExport();
   if (b.dataset.pnp) { pnPeriod = +b.dataset.pnp; return pnRender(); }
   if (b.dataset.pnf) { pnFilter = b.dataset.pnf; return pnRender(); }
+  if (b.dataset.pnstopen) return pnStSheet(b.dataset.pnstopen);
   if (b.dataset.pnseen) { pnSeen.add(b.dataset.pnseen); pnSeenSave(); return pnRender(); }
   if (b.dataset.pns) { pnCalled.delete(b.dataset.id); await PanelStore.setStatus(b.dataset.id, b.dataset.pns); return pnRender(); }
   if (b.dataset.pncopy) { try { await navigator.clipboard.writeText(b.dataset.pncopy); } catch (err) {} b.textContent = pt('copied'); return; }
