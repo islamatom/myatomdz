@@ -533,6 +533,17 @@ html[data-theme="light"] .pn-chip{border-color:#0b13241f;background:#fff}
 .pn-empty{text-align:center;color:var(--muted);padding:40px 10px;font-weight:700}
 .pn-card{padding:14px;border-radius:18px;background:var(--card);border:1px solid #ffffff12;border-inline-start:4px solid var(--c,#94a3b8)}
 .pn-card.is-new{animation:pnNew 1.6s ease-out}
+.pn-top2{display:flex;gap:12px;align-items:flex-start;margin:10px 0 4px}
+.pn-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pn-kv{display:grid;grid-template-columns:78px 1fr;gap:8px;font-size:14px;line-height:1.35}.pn-kv span{opacity:.6}.pn-kv b{font-weight:700;word-break:break-word}.pn-kv a{color:inherit}
+.pn-pic{position:relative;width:96px;height:96px;flex-shrink:0;border-radius:14px;overflow:hidden;background:#7f7f7f14}.pn-pic img{width:100%;height:100%;object-fit:cover}
+.pn-pic i{position:absolute;bottom:6px;inset-inline-end:6px;padding:2px 7px;border-radius:9px;background:#000a;color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.pn-lines{margin:10px 0;padding:10px 12px;border-radius:14px;background:#7f7f7f10;display:flex;flex-direction:column;gap:7px;font-size:14px}
+.pn-lines>div{display:flex;align-items:center;gap:10px}.pn-lines img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex-shrink:0}.pn-lines span{flex:1;min-width:0}
+.pn-shipl{padding-top:7px;border-top:1px dashed #7f7f7f40;opacity:.85}.pn-sum{padding-top:7px;border-top:1px solid #7f7f7f40}.pn-sum b{font-size:18px;color:#16a34a}
+.pn-more{margin-top:8px}.pn-more summary{cursor:pointer;font-size:13px;opacity:.75;padding:6px 0;list-style:none}.pn-more summary::-webkit-details-marker{display:none}
+.pn-mini{display:flex;align-items:center;gap:10px;padding:12px 14px}.pn-mini-in{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}.pn-mini-in b{margin-inline-start:auto;font-size:15px}
+.pn-seebtn{flex-shrink:0;padding:9px 14px;border:0;border-radius:999px;background:#ef4444;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;animation:pnPulse 1.4s ease-in-out infinite}.pn-seebtn:active{transform:scale(.95)}
 .pn-newbtn{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,#e11d48,#ff3b30);color:#fff;text-align:start;font:inherit;cursor:pointer;animation:pnPulse 1.4s ease-in-out infinite}
 .pn-newbtn.eu{background:linear-gradient(135deg,#be123c,#e11d48 60%,#2c4fbf)}.pn-newbtn:active{transform:scale(.98)}
 .pn-newbtn span{display:flex;flex-direction:column;flex:1;min-width:0}.pn-newbtn b{font-size:17px}.pn-newbtn small{opacity:.92;font-size:14px;margin-top:3px}.pn-newbtn em{font-style:normal;font-size:13px;margin-top:6px}.pn-newbtn strong{font-size:30px}
@@ -1270,7 +1281,7 @@ html[data-theme="light"] .ce input,html[data-theme="light"] .ce textarea,html[da
     <a class="brand" href="#top"><img loading="lazy" decoding="async" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iOCIgeTE9IjYiIHgyPSI1NyIgeTI9IjU5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIzM2Q2OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMWQzNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im9yYml0IiB4MT0iMTMiIHkxPSIxMyIgeDI9IjUyIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNzVlMmI2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2JhMGZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTkiIGZpbGw9InVybCgjYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjIyIiByeT0iOS41IiBzdHJva2U9InVybCgjb3JiaXQpIiBzdHJva2Utd2lkdGg9IjMuMiIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgMzIgMzIpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiIHRyYW5zZm9ybT0icm90YXRlKDEyMCAzMiAzMikiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI1MSIgY3k9IjIxIiByPSIzLjQiIGZpbGw9IiNmZmJiNjgiLz4KPC9zdmc+Cg==" alt="" style="width:30px;height:30px"><div>ATOM</div></a>
     <span class="num">📱 0697 60 58 94 · 0699 08 08 07</span>
     <a class="dev-sign" href="https://instagram.com/islem_atom" target="_blank" rel="noopener">Développé par <b>Islamatom</b> · 📸 @islem_atom</a>
-    <span>© 2026 ATOM <span class="v-tag">v9.61</span></span>
+    <span>© 2026 ATOM <span class="v-tag">v9.62</span></span>
     <nav class="foot-links" id="footLinks"></nav>
   </div>
 </footer>
@@ -2030,7 +2041,7 @@ async function pnRender(){
   const euTodo = eu.filter(o => pnPaid(o) && o.status !== 'delivered' && o.status !== 'cancelled').length;
   const match = o => !q || (o.name + o.phone + o.no).toLowerCase().replace(/\s/g, '').includes(q);
   const shown = pnFilter === 'eu' ? eu.filter(match).sort((a, b) => (pnPaid(b) - pnPaid(a)) || (new Date(b.date) - new Date(a.date)))
-    : dz.filter(o => (pnFilter === 'all' || o.status === pnFilter) && match(o));
+    : dz.filter(o => (pnFilter === 'all' || o.status === pnFilter) && match(o)).sort((a, b) => (pnUnseen(b) - pnUnseen(a)) || (new Date(b.date) - new Date(a.date)));
   document.getElementById('pnDemo').textContent = LIVE ? '' : pt('demo');
   document.getElementById('pnPeriod').innerHTML = pt('periods').map((p, i) => `<button type="button" data-pnp="${i}" aria-pressed="${i === pnPeriod}">${p}</button>`).join('');
   const money = dz.filter(o => o.status === 'confirmed' || o.status === 'delivered').reduce((s, o) => s + o.total, 0);
@@ -2044,27 +2055,39 @@ async function pnRender(){
   const FR = lang === 'fr';
   document.getElementById('pnList').innerHTML = shown.length ? shown.map(o => {
     const s = pnSt(o.status);
-    if (pnUnseen(o)) return `<button type="button" class="pn-newbtn${pnEU(o) ? ' eu' : ''}" data-pnseen="${o.id}"><i class="pn-newdot"></i><span><b>🔴 ${FR ? 'NOUVELLE COMMANDE' : 'طلبية جديدة'}${pnEU(o) ? ' 🇪🇺' : ''}</b><small>#${pnEsc(o.no)} · ${pnWhen(o.date)} · <span class="num">${pnMoney(o, o.total)}</span></small><em>👆 ${FR ? 'Appuie pour voir la commande' : 'اضغط باش تشوف الطلبية'}</em></span><strong>›</strong></button>`;
+    if (pnUnseen(o)) return `<div class="pn-card pn-mini" style="--c:${s.dot}"><div class="pn-mini-in"><span class="pn-no">#${pnEsc(o.no)}${pnEU(o) ? ' 🇪🇺' : ''}</span><span class="pn-date">${pnWhen(o.date)}</span><b class="num">${pnMoney(o, o.total)}</b></div><button type="button" class="pn-seebtn" data-pnseen="${o.id}">🔴 ${FR ? 'Voir' : 'شوف'}</button></div>`;
+    const it0 = o.items[0] || {}, imgKey = k => /^promax/.test(k || '') ? 'promax' : pnEsc(k || ''), nItems = o.items.reduce((n, x) => n + (x.qty || 1), 0);
+    const L = FR ? { n:'Nom', p:'Téléphone', w:'Wilaya', c:'Commune', a:'Adresse', p2:'2ᵉ numéro', d:'Appareil' } : { n:'الاسم', p:'الهاتف', w:'الولاية', c:'البلدية', a:'العنوان', p2:'رقم آخر', d:'الجهاز' };
+    const row = (k, v) => v ? `<div class="pn-kv"><span>${k}</span><b>${v}</b></div>` : '';
     return `<article class="pn-card pn-open${o.fresh && !pnKnown.has(o.id) ? ' is-new' : ''}" style="--c:${s.dot}">
       <div class="pn-row"><span class="pn-no">#${pnEsc(o.no)}</span><span class="pn-date">${pnWhen(o.date)}</span>${o.renew || /^🔄/.test(o.note || '') ? `<span class="pn-rn">🔄 ${t('renew')}</span>` : ''}${pnEU(o) ? (pnPaid(o) ? '<span class="pn-paid">💳 Payée</span>' : '<span class="pn-unpaid">⏳ Paiement pas fini</span>') : ''}<span class="pn-badge" style="--bg:${s.bg};--fg:${s.fg}">${s[lang]}</span></div>
-      <div class="pn-name">${pnEsc(o.name)}</div>
-      <div class="pn-phone">${pnEsc(String(o.phone).replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4'))}</div>
+      <div class="pn-top2">
+        <div class="pn-info">
+          ${row(L.n, pnEsc(o.name))}
+          ${row(L.p, `<a class="num" href="tel:${pnEsc(o.phone)}">${pnEsc(String(o.phone).replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4'))}</a>`)}
+          ${o.phone2 ? row(L.p2, `<span class="num">${pnEsc(o.phone2)}</span>`) : ''}
+          ${o.wilaya === '—' ? '' : row(pnEU(o) ? (FR ? 'Pays' : 'البلد') : L.w, pnEsc(o.wilaya))}
+          ${row(pnEU(o) ? (FR ? 'Ville' : 'المدينة') : L.c, pnEsc(o.commune || ''))}
+          ${row(L.a, pnEsc(o.address || ''))}
+          ${o.device ? row(L.d, o.device === 'box' ? t('dev_box') : t('dev_other')) : ''}
+        </div>
+        <div class="pn-pic"><img src="img/mail/${imgKey(it0.key)}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${nItems > 1 ? `<i>×${nItems}</i>` : ''}</div>
+      </div>
+      <div class="pn-lines">${o.items.map(x => `<div><img src="img/mail/${imgKey(x.key)}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>${x.qty} × ${pnEsc(x.name)}</span><b class="num">${pnMoney(o, (x.price || 0) * (x.qty || 1))}</b></div>`).join('')}
+        ${o.ship ? `<div class="pn-shipl"><span>${o.ship === 'office' ? '🏢 ' + t('ship_office') : '🏠 ' + t('ship_home')}</span><b class="num">${pnMoney(o, o.fee || 0)}</b></div>` : ''}
+        <div class="pn-sum"><span>${!pnEU(o) && o.ship ? '💰 ' + (FR ? 'À encaisser' : 'للتحصيل') : pt('total')}</span><b class="num">${pnMoney(o, o.total)}</b></div>
+      </div>
+      ${o.note ? `<p class="pn-note">📝 ${pnEsc(o.note)}</p>` : ''}
       <div class="pn-acts"><a class="pn-call" data-pncall="${o.id}" href="tel:${pnEsc(o.phone)}">${pt('call')}</a><a class="pn-wa" data-pncall="${o.id}" href="${pnWa(o)}" target="_blank" rel="noopener">${pt('wa')}</a><button type="button" class="pn-copy" data-pncopy="${pnEsc(o.phone)}">${pt('copy')}</button></div>
       ${pnNeedConfirm(o) ? (pnCalled.has(o.id) ? `<div class="pn-ask"><b>📞 ${FR ? 'Le client a répondu ? Qu’est-ce qu’il a dit ?' : 'الزبون جاوب؟ واش قال؟'}</b>
         <button type="button" class="ok" data-pns="confirmed" data-id="${o.id}">✅ ${FR ? 'Il confirme la commande' : 'أكّد الطلبية'}</button>
         <div><button type="button" data-pns="noanswer" data-id="${o.id}">📵 ${FR ? 'Pas de réponse' : 'ما جاوبش'}</button><button type="button" data-pns="postponed" data-id="${o.id}">⏸ ${FR ? 'Rappeler plus tard' : 'نعاود نعيطلو'}</button></div>
         <button type="button" class="no" data-pns="cancelled" data-id="${o.id}">❌ ${FR ? 'Il annule la commande' : 'لغى الطلبية'}</button></div>`
         : `<p class="pn-warn">⚠️ <b>${FR ? 'Pas encore confirmée' : 'مازال ما تأكدتش'}</b> — ${FR ? 'appelle le client, puis dis ce qu’il a répondu.' : 'عيّط للزبون ومن بعد قول واش جاوب.'}</p>`) : ''}
-      ${o.wilaya === '—' ? '' : `<p class="pn-where">📍 ${pnEsc(o.wilaya)}${o.commune ? ' · ' + pnEsc(o.commune) : ''}${o.address ? ' · ' + pnEsc(o.address) : ''}</p>`}
-      ${o.phone2 ? `<p class="pn-where">📱 2ᵉ : <span class="num">${pnEsc(o.phone2)}</span></p>` : ''}
-      ${o.ship ? `<p class="pn-where">${o.ship === 'office' ? '🏢 ' + t('ship_office') : '🏠 ' + t('ship_home')} · <span class="num">${pnMoney(o, o.fee || 0)}</span></p>` : ''}
-      ${o.device ? `<p class="pn-where">📡 ${o.device === 'box' ? t('dev_box') : t('dev_other')}</p>` : ''}
-      <div class="pn-ph">${o.items.map(x => `<div class="pn-ph-it"><img src="img/mail/${/^promax/.test(x.key || '') ? 'promax' : pnEsc(x.key || '')}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${pnEsc(x.name)}</b><small>${x.qty} × <span class="num">${pnMoney(o, x.price || 0)}</span></small><em class="num">${pnMoney(o, (x.price || 0) * (x.qty || 1))}</em></span></div>`).join('')}</div>
-      ${o.note ? `<p class="pn-note">📝 ${pnEsc(o.note)}</p>` : ''}
-      <div class="pn-total"><span>${pt('total')}</span><b class="num">${pnMoney(o, o.total)}</b></div>
-      ${!pnEU(o) && o.ship ? `<p class="pn-cash">💰 ${FR ? 'À encaisser' : 'للتحصيل'} : <span class="num">${pnMoney(o, o.total - (o.fee || 0))}</span> + <span class="num">${pnMoney(o, o.fee || 0)}</span> ${FR ? 'livraison' : 'توصيل'} = <b class="num">${pnMoney(o, o.total)}</b></p>` : ''}
-      <button type="button" class="pn-fee" data-pnfee="${o.id}">🚚 ${lang === 'fr' ? 'Frais de livraison' : 'سعر التوصيل'} : <b class="num">${pnMoney(o, o.fee || 0)}</b> — ${lang === 'fr' ? 'modifier' : 'بدّل'} ✏️</button>
-      <div class="pn-st">${PN_ST.map(x => `<button type="button" data-pns="${x.key}" data-id="${o.id}" aria-pressed="${o.status === x.key}" style="--bg:${x.bg};--fg:${x.fg};--dot:${x.dot}">${x[lang]}</button>`).join('')}</div>
+      <details class="pn-more"><summary>${FR ? '⚙️ Changer le statut / les frais' : '⚙️ بدّل الحالة / سعر التوصيل'}</summary>
+        <div class="pn-st">${PN_ST.map(x => `<button type="button" data-pns="${x.key}" data-id="${o.id}" aria-pressed="${o.status === x.key}" style="--bg:${x.bg};--fg:${x.fg};--dot:${x.dot}">${x[lang]}</button>`).join('')}</div>
+        <button type="button" class="pn-fee" data-pnfee="${o.id}">🚚 ${FR ? 'Frais de livraison' : 'سعر التوصيل'} : <b class="num">${pnMoney(o, o.fee || 0)}</b> — ${FR ? 'modifier' : 'بدّل'} ✏️</button>
+      </details>
       <div class="pn-foot"><span>${o.changed ? pt('by') + ' · ' + pnWhen(o.changed) : ''}</span><button type="button" class="pn-del${pnSure === o.id ? ' sure' : ''}" data-pndel="${o.id}">${pnSure === o.id ? pt('sure') : pt('del')}</button></div>
     </article>`; }).join('') : `<p class="pn-empty">${pt('none')}</p>`;
   const fresh = all.filter(o => !pnKnown.has(o.id) && !pnEU(o));
