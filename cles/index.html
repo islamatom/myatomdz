@@ -37,7 +37,7 @@ const F = [
   ['mr_password', 'Mondial Relay : mot de passe API', 'Le mot de passe de l’API (pas celui de ton espace client si ils sont différents).'],
 ];
 const $ = s => document.querySelector(s), msg = t => $('#msg').textContent = t;
-const rpc = (fn, b) => fetch('/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+const rpc = (fn, b) => fetch((/hostingersite\.com$/.test(location.hostname) ? '' : 'https://brown-yak-780163.hostingersite.com') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 async function open_() {
   const code = $('#code').value.trim();
   let have; try { have = await rpc('panel_secrets_status', { p_code: code }); } catch (e) { have = false; }
