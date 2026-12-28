@@ -48,10 +48,13 @@ async function open_() {
     <input id="${k}" type="password" autocomplete="off" placeholder="${have.includes(k) ? 'Laisser vide = ne rien changer' : 'Colle ici'}">${h ? `<small>${h}</small>` : ''}</div>`).join('')
     + '<button id="save">Enregistrer</button>'
     + '<div class="c" style="margin-top:18px"><label>📲 Téléphones qui reçoivent les commandes (Telegram)</label><small>1) Sur le téléphone de Salima : ouvre ton bot Telegram et appuie sur <b>Démarrer</b>. 2) Ici, appuie sur le bouton.</small><button id="tg" style="margin-top:10px">📲 Relier les téléphones</button><p id="tgr"></p></div>';
-  { const d = document.createElement('div'); d.className = 'c'; d.style.marginTop = '18px'; d.innerHTML = '<label>🚚 Tester la clé Osen</label><button id="osb" type="button">🧪 Tester Osen</button><div id="osr" style="margin-top:8px;font-weight:600"></div>'; document.querySelector('#tg').closest('.c').after(d);
+  { const d = document.createElement('div'); d.className = 'c'; d.style.marginTop = '18px'; d.innerHTML = '<label>🚚 Tester la clé Osen</label><button id="osb" type="button">🧪 Tester Osen</button><div id="osr" style="margin-top:8px;font-weight:600"></div><button id="osv" type="button" style="margin-top:10px">📦 Voir mon stock chez Osen</button><div id="osvr" style="margin-top:8px;font-size:14px;line-height:1.6"></div>'; document.querySelector('#tg').closest('.c').after(d);
     $('#osb').onclick = async () => { $('#osr').textContent = '…'; let r = null; try { r = await rpc('panel_osen_check', { p_code: code }); } catch (e) {}
       if (!r || !r.ok) return $('#osr').textContent = r && r.why === 'no_token' ? '⚠️ Clé Osen pas encore enregistrée' : '❌ Erreur';
-      const good = r.res.some(x => x.code >= 200 && x.code < 300); $('#osr').textContent = (good ? '✅ Clé Osen OK' : '❌ Osen refuse la clé') + ' — codes ' + r.res.map(x => x.code).join(' / '); window.__osen = r; }; }
+      const good = r.res.some(x => x.code >= 200 && x.code < 300); $('#osr').textContent = (good ? '✅ Clé Osen OK' : '❌ Osen refuse la clé') + ' — codes ' + r.res.map(x => x.code).join(' / '); window.__osen = r; };
+    $('#osv').onclick = async () => { $('#osvr').textContent = '…'; let r = null; try { r = await rpc('panel_osen_variants', { p_code: code }); } catch (e) {}
+      if (!Array.isArray(r)) return $('#osvr').textContent = '❌ Erreur';
+      $('#osvr').innerHTML = r.length ? r.map(v => '• <b>' + (v.product || '').replace(/</g, '') + (v.name && v.name !== v.product ? ' — ' + v.name.replace(/</g, '') : '') + '</b> : ' + v.stock + ' en stock').join('<br>') : 'Aucun produit dans le stock Osen.'; }; }
   $('#tg').onclick = async () => { $('#tgr').textContent = '…'; try { const r = await rpc('panel_tg_link', { p_code: code }); $('#tgr').textContent = r && r.linked && r.linked.length ? '✅ Reliés : ' + r.linked.join(', ') : '⚠️ Personne n’a encore appuyé sur Démarrer dans le bot.'; } catch (e) { $('#tgr').textContent = '❌ Enregistre d’abord le token du bot, puis réessaie.'; } };
   $('#save').onclick = async () => {
     let n = 0;

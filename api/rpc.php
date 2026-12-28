@@ -246,6 +246,15 @@ switch ($fn) {
     out(['ok' => true, 'shop' => (bool) secret('osen_shop'), 'apiid' => (bool) $id, 'res' => $res]);
   }
 
+  case 'panel_osen_variants': {   // le stock gardé chez Osen (noms + quantités, rien de secret)
+    if (!panel_role($b['p_code'] ?? '')) out(false);
+    if (!secret('osen_token')) fail('osen_not_configured', 503);
+    [$ok, $c, $j] = osen('GET', '/v1/products/variants');
+    if (!$ok) fail('osen_' . $c);
+    $L = $j['data'] ?? (array_is_list($j) ? $j : []);
+    out(array_map(fn($v) => ['id' => $v['id'] ?? '', 'name' => $v['name'] ?? '', 'product' => $v['baseProduct']['name'] ?? '', 'sku' => $v['sku'] ?? null, 'stock' => (int)($v['currentQuantity'] ?? 0) - (int)($v['outstandingQuantity'] ?? 0), 'price' => $v['price'] ?? null], $L));
+  }
+
   // ---------- 🚚 Osen Express : envoi du colis, suivi, étiquette, annulation ----------
   case 'panel_osen_send': case 'panel_osen_cancel': case 'panel_osen_label': case 'panel_osen_sync': {
     if (!panel_role($b['p_code'] ?? '')) out(false);
