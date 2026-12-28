@@ -28,13 +28,16 @@ const F = [
   ['notify_email', 'Ton e-mail perso (Gmail) pour recevoir les commandes', ''],
   ['team_emails', 'E-mail de Salima (reçoit aussi chaque commande)', 'Plusieurs adresses : sépare-les par une virgule.'],
   ['dhd_token', 'Token DHD', 'DHD → API → ton token.'],
+  ['osen_api_id', 'Osen : Identifiant API (X-Api-Id)', 'Osen → Paramètres → Développeur & Intégrations → Identifiants API → bouton copier.'],
+  ['osen_shop', 'Osen : Identifiant boutique', 'Même page, juste en dessous → bouton copier.'],
+  ['osen_token', 'Osen : Clé API permanente', 'Même page → Clé API permanente → bouton copier (elle n’est montrée qu’une fois).'],
   ['telegram_token', 'Telegram : token du bot', 'Telegram → @BotFather → /newbot → copie le token (ressemble à 123456:ABC…).'],
   ['mr_customer', 'Mondial Relay : Customer ID (code enseigne)', 'Ex. CC12ABCD — dans ton espace Mondial Relay Connect → API.'],
   ['mr_login', 'Mondial Relay : Login API', 'Souvent une adresse du type …@business-api.mondialrelay.com'],
   ['mr_password', 'Mondial Relay : mot de passe API', 'Le mot de passe de l’API (pas celui de ton espace client si ils sont différents).'],
 ];
 const $ = s => document.querySelector(s), msg = t => $('#msg').textContent = t;
-const rpc = (fn, b) => fetch('/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+const rpc = (fn, b) => fetch((/hostingersite\.com$/.test(location.hostname) ? '' : 'https://brown-yak-780163.hostingersite.com') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 async function open_() {
   const code = $('#code').value.trim();
   let have; try { have = await rpc('panel_secrets_status', { p_code: code }); } catch (e) { have = false; }
@@ -45,6 +48,10 @@ async function open_() {
     <input id="${k}" type="password" autocomplete="off" placeholder="${have.includes(k) ? 'Laisser vide = ne rien changer' : 'Colle ici'}">${h ? `<small>${h}</small>` : ''}</div>`).join('')
     + '<button id="save">Enregistrer</button>'
     + '<div class="c" style="margin-top:18px"><label>📲 Téléphones qui reçoivent les commandes (Telegram)</label><small>1) Sur le téléphone de Salima : ouvre ton bot Telegram et appuie sur <b>Démarrer</b>. 2) Ici, appuie sur le bouton.</small><button id="tg" style="margin-top:10px">📲 Relier les téléphones</button><p id="tgr"></p></div>';
+  { const d = document.createElement('div'); d.className = 'c'; d.style.marginTop = '18px'; d.innerHTML = '<label>🚚 Tester la clé Osen</label><button id="osb" type="button">🧪 Tester Osen</button><div id="osr" style="margin-top:8px;font-weight:600"></div>'; document.querySelector('#tg').closest('.c').after(d);
+    $('#osb').onclick = async () => { $('#osr').textContent = '…'; let r = null; try { r = await rpc('panel_osen_check', { p_code: code }); } catch (e) {}
+      if (!r || !r.ok) return $('#osr').textContent = r && r.why === 'no_token' ? '⚠️ Clé Osen pas encore enregistrée' : '❌ Erreur';
+      const good = r.res.some(x => x.code >= 200 && x.code < 300); $('#osr').textContent = (good ? '✅ Clé Osen OK' : '❌ Osen refuse la clé') + ' — codes ' + r.res.map(x => x.code).join(' / '); window.__osen = r; }; }
   $('#tg').onclick = async () => { $('#tgr').textContent = '…'; try { const r = await rpc('panel_tg_link', { p_code: code }); $('#tgr').textContent = r && r.linked && r.linked.length ? '✅ Reliés : ' + r.linked.join(', ') : '⚠️ Personne n’a encore appuyé sur Démarrer dans le bot.'; } catch (e) { $('#tgr').textContent = '❌ Enregistre d’abord le token du bot, puis réessaie.'; } };
   $('#save').onclick = async () => {
     let n = 0;

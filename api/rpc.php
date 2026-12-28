@@ -207,12 +207,26 @@ switch ($fn) {
     admin($b['p_code'] ?? '');
     $k = (string)($b['p_name'] ?? ''); $v = trim((string)($b['p_val'] ?? ''));
     if (in_array($k, ['smtp_user', 'notify_email', 'brevo_sender'], true)) $v = trim(preg_replace('/^mailto:/i', '', $v));
-    if (!in_array($k, ['sumup_key', 'sumup_merchant', 'brevo_key', 'brevo_sender', 'notify_email', 'dhd_token', 'smtp_user', 'smtp_pass', 'mr_login', 'mr_password', 'mr_customer', 'telegram_token', 'team_emails'], true) || strlen($v) > 600) fail('bad');
+    if (!in_array($k, ['sumup_key', 'sumup_merchant', 'brevo_key', 'brevo_sender', 'notify_email', 'dhd_token', 'smtp_user', 'smtp_pass', 'mr_login', 'mr_password', 'mr_customer', 'telegram_token', 'team_emails', 'osen_token', 'osen_api_id', 'osen_shop'], true) || strlen($v) > 600) fail('bad');
     if ($v === '') q("DELETE FROM site_secrets WHERE k = ?", [$k]); else q("REPLACE INTO site_secrets (k, val) VALUES (?, ?)", [$k, $v]);
     // le code enseigne Mondial Relay sert aussi à la carte des Points Relais du site (pas secret)
     if ($k === 'mr_customer' && $v !== '') q("REPLACE INTO site_settings (k, val) VALUES ('mr_brand', ?)", [json_encode($v)]);
     out(true);
   }
+  case 'panel_osen_check': {   // teste la clé Osen sans créer de colis ; ne renvoie aucun secret
+    admin($b['p_code'] ?? ''); $t = secret('osen_token'); $id = secret('osen_api_id');
+    if (!$t) out(['ok' => false, 'why' => 'no_token']);
+    $res = [];
+    foreach ([['POST', '/v1/users/auth/customers/validate-token', json_encode(['api_token' => $t])], ['GET', '/v1/orders?limit=1', null]] as [$m, $u, $body]) {
+      $h = ['Authorization: Bearer ' . $t, 'Content-Type: application/json', 'Accept: application/json']; if ($id) $h[] = 'X-Api-Id: ' . $id;
+      $c = curl_init('https://backendmain.osenexpress.com' . $u);
+      curl_setopt_array($c, [CURLOPT_CUSTOMREQUEST => $m, CURLOPT_HTTPHEADER => $h, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15]);
+      if ($body) curl_setopt($c, CURLOPT_POSTFIELDS, $body);
+      $r = curl_exec($c); $res[] = ['u' => $u, 'code' => curl_getinfo($c, CURLINFO_HTTP_CODE), 'body' => mb_substr(preg_replace('/osn_[A-Za-z0-9_\-]+/', 'osn_***', (string)$r), 0, 300)]; curl_close($c);
+    }
+    out(['ok' => true, 'shop' => (bool) secret('osen_shop'), 'apiid' => (bool) $id, 'res' => $res]);
+  }
+
   case 'panel_secrets_status': {   // dit seulement quelles clés sont remplies, jamais leur valeur
     admin($b['p_code'] ?? '');
     out(array_column(q("SELECT k FROM site_secrets")->fetchAll(), 'k'));
