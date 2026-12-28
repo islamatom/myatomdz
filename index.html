@@ -545,6 +545,15 @@ html[data-theme="light"] .pn-chip{border-color:#0b13241f;background:#fff}
 .pn-stbar{display:flex;gap:8px;margin-top:10px}
 .pn-stbtn{flex:1;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--fg);background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:start}
 .pn-stbtn span{font-size:12px;opacity:.7}.pn-stbtn b{flex:1;color:var(--fg);font-size:15px}.pn-stbtn i{font-style:normal;color:var(--fg);font-size:16px}
+.pn-osen{margin:10px 0 0;padding:12px;border-radius:16px;border:1px solid #f9731640;background:linear-gradient(135deg,#f973160f,#fb923c08)}
+.pn-osen-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}.pn-osen-h small{margin-inline-start:auto;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--obg,#f9731620);color:var(--ofg,#c2410c);font-size:12px}
+.pn-osen-tr{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px}.pn-osen-tr code{font-weight:800;letter-spacing:.3px;padding:3px 8px;border-radius:8px;background:#7f7f7f18}
+.pn-osen-b{display:flex;gap:8px;margin-top:10px}.pn-osen-b button{flex:1;padding:11px;border-radius:12px;border:1px solid #7f7f7f40;background:#7f7f7f10;color:inherit;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.pn-osen-go{width:100%;margin-top:10px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px #f9731640;animation:pnOsenIn .5s ease}
+.pn-osen-go:disabled{opacity:.6}.pn-osen-x{color:#dc2626!important}.pn-osen-wait{margin:10px 0 0;font-size:12.5px;opacity:.7}
+@keyframes pnOsenIn{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.pn-mu{max-height:52vh;overflow:auto;display:grid;gap:6px;margin-top:10px}.pn-mu button{padding:12px;border-radius:12px;border:1px solid #7f7f7f30;background:#7f7f7f0c;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.pn-mu input{width:100%;padding:12px;border-radius:12px;border:1px solid #7f7f7f40;background:transparent;color:inherit;font:inherit}
 .pn-feebtn{padding:12px;border-radius:14px;border:1px solid #7f7f7f40;background:#7f7f7f10;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .pn-sheet{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .pn-sheet.on{opacity:1;pointer-events:auto}
@@ -1299,7 +1308,7 @@ html[data-theme="light"] .ce input,html[data-theme="light"] .ce textarea,html[da
     <a class="brand" href="#top"><img loading="lazy" decoding="async" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iOCIgeTE9IjYiIHgyPSI1NyIgeTI9IjU5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIzM2Q2OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMWQzNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im9yYml0IiB4MT0iMTMiIHkxPSIxMyIgeDI9IjUyIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNzVlMmI2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2JhMGZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTkiIGZpbGw9InVybCgjYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjIyIiByeT0iOS41IiBzdHJva2U9InVybCgjb3JiaXQpIiBzdHJva2Utd2lkdGg9IjMuMiIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgMzIgMzIpIi8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIyMiIgcnk9IjkuNSIgc3Ryb2tlPSJ1cmwoI29yYml0KSIgc3Ryb2tlLXdpZHRoPSIzLjIiIHRyYW5zZm9ybT0icm90YXRlKDEyMCAzMiAzMikiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI1MSIgY3k9IjIxIiByPSIzLjQiIGZpbGw9IiNmZmJiNjgiLz4KPC9zdmc+Cg==" alt="" style="width:30px;height:30px"><div>ATOM</div></a>
     <span class="num">📱 0697 60 58 94 · 0699 08 08 07</span>
     <a class="dev-sign" href="https://instagram.com/islem_atom" target="_blank" rel="noopener">Développé par <b>Islamatom</b> · 📸 @islem_atom</a>
-    <span>© 2026 ATOM <span class="v-tag">v9.62</span></span>
+    <span>© 2026 ATOM <span class="v-tag">v9.63</span></span>
     <nav class="foot-links" id="footLinks"></nav>
   </div>
 </footer>
@@ -2030,6 +2039,8 @@ const PanelStore = (() => {
   return {
     setPin(c){ pin = c; },
     call(fn, body){ return rpc(fn, { p_code: pin, ...body }); },
+    async raw(fn, body){ const r = await fetch(`${CONFIG.url}/rest/v1/rpc/${fn}`, { method:'POST', headers:{ 'Content-Type':'application/json', apikey: CONFIG.key, Authorization:`Bearer ${CONFIG.key}` }, body: JSON.stringify({ p_code: pin, ...body }) }); return r.json().catch(() => ({ error: 'net' })); },
+    patch(id, obj){ const o = (list || []).find(x => x.id === id); if (o) Object.assign(o, obj); if (!LIVE) save(); },
     async all(){ if (LIVE) { list = await rpc('panel_orders', { p_code: pin }); return list; } list = null; return load(); },
     async setStatus(id, st){ const o = list.find(x => x.id === id); if (!o) return; o.status = st; o.changed = new Date().toISOString(); if (LIVE) await rpc('panel_set_status', { p_code: pin, p_id: id, p_status: st }); else save(); },
     async setFee(id, n){ const o = list.find(x => x.id === id); if (!o) return; o.total = (o.total || 0) - (o.fee || 0) + n; o.fee = n; if (!o.ship) o.ship = 'home'; if (LIVE) await rpc('panel_set_fee', { p_code: pin, p_id: id, p_fee: n }); else save(); },
@@ -2104,6 +2115,7 @@ async function pnRender(){
         : `<p class="pn-warn">⚠️ <b>${FR ? 'Pas encore confirmée' : 'مازال ما تأكدتش'}</b> — ${FR ? 'appelle le client, puis dis ce qu’il a répondu.' : 'عيّط للزبون ومن بعد قول واش جاوب.'}</p>`) : ''}
       <div class="pn-stbar"><button type="button" class="pn-stbtn" data-pnstopen="${o.id}" data-cur="${o.status}" style="--fg:${s.fg};--bg:${s.bg}"><span>${FR ? 'Statut' : 'الحالة'}</span><b>${PN_ICO[o.status] || '•'} ${s[lang]}</b><i>▾</i></button>
         ${!pnEU(o) ? `<button type="button" class="pn-feebtn" data-pnfee="${o.id}" title="${FR ? 'Frais de livraison' : 'سعر التوصيل'}">🚚 <span class="num">${pnMoney(o, o.fee || 0)}</span> ✏️</button>` : ''}</div>
+      ${!pnEU(o) ? pnOsenBox(o) : ''}
       <div class="pn-foot"><span>${o.changed ? pt('by') + ' · ' + pnWhen(o.changed) : ''}</span><button type="button" class="pn-del${pnSure === o.id ? ' sure' : ''}" data-pndel="${o.id}">${pnSure === o.id ? pt('sure') : pt('del')}</button></div>
     </article>`; }).join('') : `<p class="pn-empty">${pt('none')}</p>`;
   const fresh = all.filter(o => !pnKnown.has(o.id) && !pnEU(o));
@@ -2710,6 +2722,63 @@ addEventListener('load', () => setTimeout(() => {
 
 <script>/* v9.53 : copier le code Downloader */
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; try { navigator.clipboard.writeText(b.dataset.copy); } catch (x) {} b.textContent = t('up_copied'); setTimeout(() => { b.textContent = t('up_copy'); }, 1800); });
+</script>
+
+<script>/* v9.63 : 🚚 Osen Express — envoyer le colis, suivre, étiquette, annuler */
+const OSEN_ST = { PLACED:['📝','Créé','تسجّل'], AWAITING_PICKUP:['⏳','Attend le ramassage','يستنى الجمع'], PICKUP_ON_GOING:['🛵','Ramassage en cours','راهم جايين ياخذوه'], PICKED_UP:['📦','Ramassé','تّاخذ'],
+  PENDING_RECEPTION:['🏬','Arrivée au dépôt','وصل للمستودع'], AWAITING_TRANSIT:['🏬','Au dépôt','في المستودع'], IN_TRANSIT:['🚚','En route','في الطريق'], READY_FOR_DELIVERY:['📍','Prêt à livrer','واجد للتوصيل'],
+  OUT_FOR_DELIVERY:['🛵','En livraison','خرج للتوصيل'], DELIVERED:['✅','Livré','توصّل'], PAID:['💰','Payé','تخلّص'], SETTLED:['💰','Argent reçu','الدراهم وصلت'], CANCELED:['❌','Annulé','تلغى'],
+  FAILED:['⚠️','Échec livraison','ما توصلش'], AWAITING_RETRIEVAL:['↩️','Retour à récupérer','رجوع'], IN_RETURN:['↩️','En retour','راجع'], READY_FOR_RETURN:['↩️','Retour prêt','الرجوع واجد'], RETURN_ARRIVED:['↩️','Retour arrivé','الرجوع وصل'], RETURN_COLLECTED:['↩️','Retour récupéré','الرجوع تّاخذ'] };
+const OSEN_EARLY = ['PLACED', 'AWAITING_PICKUP', 'PICKUP_ON_GOING', 'PICKED_UP', 'PENDING_RECEPTION', 'AWAITING_TRANSIT', 'IN_TRANSIT', 'READY_FOR_DELIVERY'];
+let pnOsenBusy = '';
+function pnOsenBox(o){
+  const FR = lang === 'fr', tr = String(o.dhd || ''), has = /^OSEN-/.test(tr) && o.dhd_status !== 'CANCELED';
+  if (has) { const st = OSEN_ST[o.dhd_status] || ['🚚', o.dhd_status || '…', o.dhd_status || '…']; const bad = /FAIL|RETURN|RETRIEV/.test(o.dhd_status || ''), good = /DELIVERED|PAID|SETTLED/.test(o.dhd_status || '');
+    return `<div class="pn-osen"><div class="pn-osen-h">🚚 Osen Express<small style="--obg:${good ? '#16a34a20' : bad ? '#dc262620' : '#f9731620'};--ofg:${good ? '#15803d' : bad ? '#b91c1c' : '#c2410c'}">${st[0]} ${FR ? st[1] : st[2]}</small></div>
+      <div class="pn-osen-tr"><span>${FR ? 'Suivi' : 'التتبع'}</span><code>${pnEsc(tr)}</code><button type="button" class="pn-copy" data-pncopy="${pnEsc(tr)}">📋</button></div>
+      <div class="pn-osen-b"><button type="button" data-osenlabel="${o.id}">🖨 ${FR ? 'Étiquette' : 'الإتيكيت'}</button>${OSEN_EARLY.includes(o.dhd_status) ? `<button type="button" class="pn-osen-x" data-osencancel="${o.id}">✖ ${FR ? 'Annuler le colis' : 'ألغي الكولي'}</button>` : ''}</div></div>`; }
+  if (o.status === 'confirmed') return `<button type="button" class="pn-osen-go" data-osensend="${o.id}" ${pnOsenBusy === o.id ? 'disabled' : ''}>${pnOsenBusy === o.id ? '⏳ …' : `🚚 ${FR ? 'Envoyer à Osen' : 'بعث لـ Osen'}`}</button>${o.dhd_status === 'CANCELED' ? `<p class="pn-osen-wait">${FR ? 'L’ancien colis a été annulé.' : 'الكولي القديم تلغى.'}</p>` : ''}`;
+  if (['new', 'noanswer', 'postponed'].includes(o.status)) return `<p class="pn-osen-wait">🚚 ${FR ? 'Envoi Osen possible après confirmation du client.' : 'تقدر تبعث لـ Osen من بعد ما يأكد الزبون.'}</p>`;
+  return '';
+}
+async function pnOsenSend(id, muni){
+  const FR = lang === 'fr'; pnOsenBusy = id; pnRender();
+  let r;
+  if (!LIVE) { await new Promise(z => setTimeout(z, 900)); r = muni || Math.random() > .4 ? { tracking: 'OSEN-DEMO' + Math.random().toString(36).slice(2, 7).toUpperCase(), status: 'PLACED' } : { need: 'commune', list: ['Bir El Djir', 'Es Senia', 'Oran', 'Arzew'].map((n, i) => ({ id: i + 1, name: n })) }; }
+  else r = await PanelStore.raw('panel_osen_send', { p_id: id, p_muni: muni || 0 });
+  pnOsenBusy = '';
+  if (r && r.need === 'commune') { pnRender(); return pnOsenMuni(id, r.list); }
+  if (r && r.tracking) { PanelStore.patch(id, { dhd: r.tracking, dhd_status: r.status }); pnToast((FR ? '✅ Colis créé chez Osen : ' : '✅ الكولي تسجّل : ') + r.tracking); }
+  else alert('❌ ' + (r && (r.message || r.error) || (FR ? 'Erreur, réessayez.' : 'خطأ، عاود.')));
+  pnRender();
+}
+function pnOsenMuni(id, list){
+  const FR = lang === 'fr'; let w = document.getElementById('pnMuSheet');
+  if (!w) { w = document.createElement('div'); w.id = 'pnMuSheet'; w.className = 'pn-sheet'; document.body.appendChild(w); }
+  w.innerHTML = `<div class="pn-sheet-box"><i class="pn-sheet-grip"></i><h3>${FR ? 'Choisis la commune chez Osen' : 'اختار البلدية عند Osen'}</h3><p style="margin:4px 0 0;opacity:.7;font-size:13px">${FR ? 'Osen ne reconnaît pas exactement la commune du client.' : 'Osen ما عرفش البلدية تاع الزبون.'}</p>
+    <div class="pn-mu"><input type="search" placeholder="🔎 ${FR ? 'Chercher…' : 'ابحث…'}">${list.map(m => `<button type="button" data-mu="${m.id}">${pnEsc(m.name)}</button>`).join('')}</div></div>`;
+  w.onclick = e => { if (e.target === w) return w.classList.remove('on'); const b = e.target.closest('[data-mu]'); if (!b) return; w.classList.remove('on'); pnOsenSend(id, +b.dataset.mu); };
+  w.querySelector('input').oninput = e => { const q = e.target.value.toLowerCase(); w.querySelectorAll('[data-mu]').forEach(b => { b.hidden = !b.textContent.toLowerCase().includes(q); }); };
+  requestAnimationFrame(() => w.classList.add('on'));
+}
+document.addEventListener('click', async e => {
+  const FR = lang === 'fr';
+  const s = e.target.closest('[data-osensend]'); if (s) return pnOsenSend(s.dataset.osensend);
+  const l = e.target.closest('[data-osenlabel]');
+  if (l) { const win = window.open('', '_blank'); if (!LIVE) { if (win) win.document.write('<p style="font:16px sans-serif;padding:24px">🖨 Aperçu : ici s’ouvre l’étiquette PDF d’Osen, prête à imprimer.</p>'); return; }
+    const r = await PanelStore.raw('panel_osen_label', { p_id: l.dataset.osenlabel });
+    if (!r || !r.pdf) { if (win) win.close(); return alert('❌ ' + (r && (r.message || r.error) || 'Erreur')); }
+    const u = URL.createObjectURL(new Blob([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], { type: 'application/pdf' }));
+    if (win) win.location = u; else location.href = u; return; }
+  const c = e.target.closest('[data-osencancel]');
+  if (c) { if (!confirm(FR ? 'Annuler ce colis chez Osen ?' : 'تلغي هاد الكولي عند Osen؟')) return;
+    const r = LIVE ? await PanelStore.raw('panel_osen_cancel', { p_id: c.dataset.osencancel }) : { ok: true };
+    if (r && r.ok) { PanelStore.patch(c.dataset.osencancel, { dhd_status: 'CANCELED' }); pnToast(FR ? '✖ Colis annulé chez Osen' : '✖ الكولي تلغى'); pnRender(); } else alert('❌ ' + (r && (r.message || r.error) || 'Erreur')); }
+});
+// à l'ouverture du panel puis toutes les 3 min : le serveur met à jour le statut des colis Osen
+let pnOsenLast = 0;
+setInterval(async () => { const p = document.getElementById('pnList'); if (!LIVE || !p || !p.offsetParent || Date.now() - pnOsenLast < 180000) return; pnOsenLast = Date.now();
+  try { const r = await PanelStore.raw('panel_osen_sync', {}); if (r && r.changed) pnRender(); } catch (x) {} }, 5000);
 </script>
 
 <script>/* v9.53 : le panel peut changer les frais de livraison d'une commande */
