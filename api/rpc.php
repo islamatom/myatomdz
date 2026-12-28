@@ -6,6 +6,25 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('POST only', 405);
 $fn = preg_replace('/[^a-z_]/', '', (string)($_GET['fn'] ?? ''));
 $b = body();
 
+// ---------- Osen Express ----------
+function osen(string $m, string $path, ?array $body = null, bool $raw = false): array {
+  $h = ['Authorization: Bearer ' . secret('osen_token'), 'Accept: ' . ($raw ? 'application/pdf' : 'application/json'), 'Content-Type: application/json'];
+  if ($id = secret('osen_api_id')) $h[] = 'X-Api-Id: ' . $id;
+  $c = curl_init('https://backendmain.osenexpress.com' . $path);
+  curl_setopt_array($c, [CURLOPT_CUSTOMREQUEST => $m, CURLOPT_HTTPHEADER => $h, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25]);
+  if ($body !== null) curl_setopt($c, CURLOPT_POSTFIELDS, json_encode($body, JSON_UNESCAPED_UNICODE));
+  $t = (string) curl_exec($c); $code = (int) curl_getinfo($c, CURLINFO_HTTP_CODE); curl_close($c);
+  if ($raw) return [$code >= 200 && $code < 300, $code, $t];
+  $j = json_decode($t, true); return [$code >= 200 && $code < 300, $code, is_array($j) ? $j : ['message' => mb_substr($t, 0, 200)]];
+}
+function osen_geo(): array {   // wilayas + communes d'Osen, gardées 1 jour
+  $f = sys_get_temp_dir() . '/atom_osen_geo.json';
+  if (is_file($f) && filemtime($f) > time() - 86400 && ($g = json_decode((string) file_get_contents($f), true))) return $g;
+  [$ok, , $g] = osen('GET', '/geo/provinces');
+  if ($ok && isset($g[0]['municipalities'])) { @file_put_contents($f, json_encode($g)); return $g; }
+  return is_file($f) ? (json_decode((string) file_get_contents($f), true) ?: []) : [];
+}
+
 function order_json(array $o): array {
   return ['id' => $o['id'], 'no' => $o['order_no'], 'date' => iso($o['created_at']), 'status' => $o['status'], 'changed' => iso($o['status_changed_at']),
     'name' => $o['name'], 'phone' => $o['phone'], 'phone2' => $o['phone2'], 'wilaya' => $o['wilaya'], 'commune' => $o['commune'], 'address' => $o['address'],
@@ -225,6 +244,66 @@ switch ($fn) {
       $r = curl_exec($c); $res[] = ['u' => $u, 'code' => curl_getinfo($c, CURLINFO_HTTP_CODE), 'body' => mb_substr(preg_replace('/osn_[A-Za-z0-9_\-]+/', 'osn_***', (string)$r), 0, 300)]; curl_close($c);
     }
     out(['ok' => true, 'shop' => (bool) secret('osen_shop'), 'apiid' => (bool) $id, 'res' => $res]);
+  }
+
+  // ---------- 🚚 Osen Express : envoi du colis, suivi, étiquette, annulation ----------
+  case 'panel_osen_send': case 'panel_osen_cancel': case 'panel_osen_label': case 'panel_osen_sync': {
+    if (!panel_role($b['p_code'] ?? '')) out(false);
+    if (!secret('osen_token')) fail('osen_not_configured', 503);
+    if ($fn === 'panel_osen_sync') {   // met à jour le statut de tous les colis Osen en route (appelé à l'ouverture du panel)
+      $rows = q("SELECT id, dhd_tracking, dhd_status, status FROM site_orders WHERE deleted = 0 AND dhd_tracking LIKE 'OSEN-%' AND (dhd_status IS NULL OR dhd_status NOT IN ('SETTLED','CANCELED','RETURN_COLLECTED','EXCHANGE_RETURNED')) ORDER BY created_at DESC LIMIT 100")->fetchAll();
+      if (!$rows) out(['changed' => 0]);
+      $qs = implode('&', array_map(fn($r) => 'trackingId[]=' . rawurlencode($r['dhd_tracking']), $rows));
+      [$ok, $c, $j] = osen('GET', '/v1/orders?' . $qs);
+      if (!$ok) fail('osen_' . $c);
+      $n = 0; $by = []; foreach (($j['data'] ?? []) as $x) $by[$x['trackingId'] ?? ''] = (string)($x['status'] ?? '');
+      foreach ($rows as $r) { $st = $by[$r['dhd_tracking']] ?? ''; if ($st === '' || $st === $r['dhd_status']) continue; $n++;
+        q("UPDATE site_orders SET dhd_status = ? WHERE id = ?", [$st, $r['id']]);
+        if (in_array($st, ['DELIVERED', 'PAID', 'SETTLED'], true) && $r['status'] !== 'delivered') q("UPDATE site_orders SET status = 'delivered', status_changed_at = UTC_TIMESTAMP(3) WHERE id = ?", [$r['id']]); }
+      out(['changed' => $n]);
+    }
+    $o = one("SELECT * FROM site_orders WHERE id = ? AND deleted = 0", [(string)($b['p_id'] ?? '')]);
+    if (!$o || is_eu($o)) fail('not_found', 404);
+    $tr = (string)($o['dhd_tracking'] ?? ''); $isOsen = strncmp($tr, 'OSEN-', 5) === 0;
+    if ($fn === 'panel_osen_label') {
+      if (!$isOsen) fail('no_parcel');
+      [$ok, $c, $raw] = osen('GET', '/orders/order-slips-pdf?orderIds[]=' . rawurlencode($tr), null, true);
+      if (!$ok || strncmp($raw, '%PDF', 4) !== 0) fail('osen_' . $c);
+      out(['pdf' => base64_encode($raw), 'tracking' => $tr]);
+    }
+    if ($fn === 'panel_osen_cancel') {
+      if (!$isOsen) fail('no_parcel');
+      [$ok, $c, $j] = osen('PATCH', '/v1/orders/' . rawurlencode($tr) . '/cancel');
+      if (!$ok) fail($c === 403 ? 'Trop tard : le colis est déjà parti en livraison.' : 'osen_' . $c . ' ' . json_encode($j['message'] ?? '', JSON_UNESCAPED_UNICODE));
+      q("UPDATE site_orders SET dhd_status = 'CANCELED' WHERE id = ?", [$o['id']]);
+      out(['ok' => true]);
+    }
+    // envoi
+    if ($o['status'] !== 'confirmed') fail('Confirme d’abord la commande avec le client.');
+    if ($isOsen && $o['dhd_status'] !== 'CANCELED') out(['tracking' => $tr, 'status' => $o['dhd_status']]);
+    $muni = (int)($b['p_muni'] ?? 0); $wc = (int) preg_replace('/\D.*$/', '', (string)$o['wilaya']);
+    $prov = null; foreach (osen_geo() as $p) if ((int)$p['code'] === $wc) $prov = $p;
+    if (!$prov) fail('Wilaya pas desservie par Osen.');
+    if (!$muni) {
+      $nz = fn($s) => preg_replace('/[^a-z]/', '', strtolower(iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', (string)$s)));
+      $want = $nz($o['commune']); $best = 0; $bestP = 0;
+      foreach ($prov['municipalities'] as $m) { $h = $nz($m['name_latin']); if ($h === $want) { $muni = (int)$m['id']; break; }
+        similar_text($want, $h, $pc); if ($pc > $bestP) { $bestP = $pc; $best = (int)$m['id']; } }
+      if (!$muni && $bestP >= 85) $muni = $best;
+      if (!$muni) out(['need' => 'commune', 'list' => array_map(fn($m) => ['id' => (int)$m['id'], 'name' => $m['name_latin']], $prov['municipalities'])]);
+    }
+    $items = json_decode($o['items'], true) ?: [];
+    $desc = mb_substr(implode(', ', array_map(fn($i) => ($i['qty'] ?? 1) . '× ' . ($i['name'] ?? ''), $items)) ?: 'ATOM', 0, 180);
+    $amount = (int)(ceil(((int)$o['total_da']) / 10) * 10);
+    $body = ['target' => ['fullName' => mb_substr($o['name'], 0, 80), 'phoneNumberPrimary' => $o['phone'], 'phoneNumberSecondary' => $o['phone2'] ?: null,
+        'address' => mb_substr(trim(($o['address'] ?: '') . ' ' . $o['commune']), 0, 200), 'municipality' => ['id' => $muni]],
+      'parcel' => ['description' => $desc, 'refrenceId' => $o['order_no'], 'note' => $o['note'] ? mb_substr($o['note'], 0, 200) : null, 'fragile' => true, 'openable' => true],
+      'operation' => ['deliveryType' => $o['ship_type'] === 'office' ? 'STOPDESK' : 'DOORSTEP'],
+      'cashCollection' => ['totalPostTarget' => $amount]];
+    [$ok, $c, $j] = osen('POST', '/v1/orders?validated=true', $body);
+    if (!$ok || empty($j['trackingId'])) fail('Osen a refusé : ' . mb_substr(json_encode($j['message'] ?? $j, JSON_UNESCAPED_UNICODE), 0, 200));
+    q("UPDATE site_orders SET dhd_tracking = ?, dhd_status = ? WHERE id = ?", [$j['trackingId'], (string)($j['status'] ?? 'PLACED'), $o['id']]);
+    out(['tracking' => $j['trackingId'], 'status' => $j['status'] ?? 'PLACED', 'cash' => $amount]);
   }
 
   case 'panel_secrets_status': {   // dit seulement quelles clés sont remplies, jamais leur valeur
