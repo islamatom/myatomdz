@@ -2639,6 +2639,7 @@ rxPaint();
 addEventListener('load', () => setTimeout(() => {
   const h = location.hash.slice(1);
   if (h === 'partenaire') { /* v9.58 : ouvert par le module partenaire */ }
+  else if (h === 'commandes') { /* lien direct vers le panel des commandes (ex. depuis Atom Premium) */ const b = document.getElementById('secretBtn'); if (b) b.click(); }
   else if (h === 'telecommande') { const c = document.querySelector('#products [data-add="remote"]'); const card = c && c.closest('.pcard'); if (card) scrollTo({ top: card.getBoundingClientRect().top + scrollY - 80 }); }
   else if (h) { const el = document.getElementById(h); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70 }); }
 }, 400));
